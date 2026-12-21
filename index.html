@@ -199,15 +199,16 @@ body{background:var(--paper);color:var(--ink);font-family:'Helvetica Neue',Helve
 ]</script>
 
 <script>
+/* Photos d'exemple (2 par cat\u00E9gorie : si la 1\u00E8re ne charge pas, la 2\u00E8re prend le relais, puis une illustration) */
 var DEMO={
-planter:'https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=700&q=70',
-masque:'https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?auto=format&fit=crop&w=700&q=70',
-decor:'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=700&q=70',
-sculpture:'https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=700&q=70',
-fontaine:'https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=700&q=70',
-service:'https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=700&q=70',
-lampe:'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=70',
-panier:'https://images.unsplash.com/photo-1590422749897-3d1a4f80f91e?auto=format&fit=crop&w=700&q=70'};
+planter:['https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=700&q=70','https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=700&q=70'],
+masque:['https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?auto=format&fit=crop&w=700&q=70','https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?auto=format&fit=crop&w=700&q=70'],
+decor:['https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=700&q=70','https://images.unsplash.com/photo-1590422749897-3d1a4f80f91e?auto=format&fit=crop&w=700&q=70'],
+sculpture:['https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=700&q=70','https://images.unsplash.com/photo-1551945326-8c6e8ce1c85c?auto=format&fit=crop&w=700&q=70'],
+fontaine:['https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=700&q=70','https://images.unsplash.com/photo-1463936575829-25148e1db1b8?auto=format&fit=crop&w=700&q=70'],
+service:['https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=700&q=70','https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=70'],
+lampe:['https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=70','https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=700&q=70'],
+panier:['https://images.unsplash.com/photo-1590422749897-3d1a4f80f91e?auto=format&fit=crop&w=700&q=70','https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=700&q=70']};
 var IL={
 jar:'<svg viewBox="0 0 200 200"><ellipse cx="100" cy="172" rx="55" ry="10" fill="#00000015"/><path d="M78 40 h44 l-6 18 q26 16 24 52 q-2 44 -40 50 q-38 -6 -40 -50 q-2 -36 24 -52 z" fill="url(#g1)"/><ellipse cx="100" cy="40" rx="22" ry="7" fill="#7A3B18"/></svg>',
 planter:'<svg viewBox="0 0 200 200"><ellipse cx="100" cy="174" rx="50" ry="9" fill="#00000015"/><path d="M60 96 h80 l-10 70 q-30 10 -60 0 z" fill="url(#g1)"/><ellipse cx="100" cy="96" rx="40" ry="10" fill="#7A3B18"/><path d="M100 92 q-6 -34 12 -50 M100 88 q-24 -14 -32 -34 M100 88 q24 -14 34 -32" stroke="#7C8C6E" stroke-width="7" fill="none" stroke-linecap="round"/></svg>',
@@ -220,7 +221,8 @@ bowl:'<svg viewBox="0 0 200 200"><ellipse cx="100" cy="172" rx="52" ry="9" fill=
 ball:'<svg viewBox="0 0 200 200"><circle cx="100" cy="105" r="58" fill="url(#g1)"/><circle cx="82" cy="88" r="8" fill="#7A3B18"/><circle cx="116" cy="80" r="8" fill="#7A3B18"/><circle cx="124" cy="116" r="8" fill="#7A3B18"/></svg>',
 animal:'<svg viewBox="0 0 200 200"><path d="M45 110 q55 -56 110 0 q0 30 -55 32 q-55 -2 -55 -32 z" fill="url(#g1)"/><ellipse cx="100" cy="122" rx="52" ry="12" fill="#E0A06A"/><circle cx="160" cy="116" r="13" fill="url(#g1)"/></svg>'};
 function svgFor(p){var n=(p.desc||'').toLowerCase();if(p.cat==='fontaine')return IL.fountain;if(p.cat==='lampe')return IL.lamp;if(p.cat==='panier')return IL.basket;if(p.cat==='masque')return IL.mask;if(p.cat==='sculpture')return (n.indexOf('tortue')>-1||n.indexOf('grenouille')>-1||n.indexOf('oiseau')>-1||n.indexOf('canari')>-1)?IL.animal:IL.bust;if(p.cat==='service')return (n.indexOf('bol')>-1||n.indexOf('marasa')>-1)?IL.bowl:IL.jar;if(p.cat==='planter')return IL.planter;return (n.indexOf('boule')>-1)?IL.ball:IL.jar}
-function thumbHTML(p){var src=p.img||DEMO[p.cat]||DEMO.decor;return '<img src="'+src+'" alt="" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.className=\'svgfall show\'"><div class="svgfall">'+svgFor(p)+'</div>';}
+function thumbHTML(p){var d=DEMO[p.cat]||DEMO.decor;var a=p.img||d[0];var b=d[1];
+ return '<img src="'+a+'" alt="" loading="lazy" onerror="this.onerror=function(){this.style.display=\'none\';this.nextElementSibling.className=\'svgfall show\';};this.src=\''+b+'\'"><div class="svgfall">'+svgFor(p)+'</div>';}
 function ciHTML(p){return p.img?'<img src="'+p.img+'">':svgFor(p);}
 var CM={terracotta:'#C67B3C',blanc:'#EDEAE3',vert:'#7C8C6E',green:'#7C8C6E',bleu:'#5B7C99',blue:'#5B7C99',bronze:'#8C6A3F',creme:'#E8DCC8',denim:'#5A6E8C',or:'#C9A227',rose:'#D9A5A0',multi:'#B0632F',variete:'#B0632F',blanchatre:'#E4DFD4'};
 function swatches(col){var c=(col||'').toLowerCase(),out=[];for(var k in CM){if(c.indexOf(k)>-1)out.push(CM[k]);if(out.length>=3)break;}if(!out.length)out.push('#C67B3C');return '<div class="swatches">'+out.map(function(h){return '<span class="sw" style="background:'+h+'"></span>';}).join('')+'</div>';}
