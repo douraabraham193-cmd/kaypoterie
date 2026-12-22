@@ -27,8 +27,8 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;padding:22px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.title-block h1{font-size:30px;letter-spacing:3px}}
 .card{background:#fff;border:1px solid #e2ddd4}
-.card .photo{height:250px;background:#e9e4da;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.card .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.card .photo{height:280px;background:linear-gradient(135deg,#efe9df,#e6ded2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.card .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:0;background:#efe9df}
 .card .photo .ph{color:#b9b1a6;font-size:12px;letter-spacing:2px;text-transform:uppercase;position:relative;z-index:1}
 .card .photo .badge{position:absolute;top:10px;left:10px;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:2px;z-index:2;background:rgba(255,255,255,.85)}
 .badge.dispo{color:#3f6b3a}.badge.cmd{color:#8a6a1e}
@@ -109,7 +109,7 @@ var priceOv=JSON.parse(localStorage.getItem(PRICE_KEY)||"{}");
 var imgOv=JSON.parse(localStorage.getItem(IMG_KEY)||"{}");
 var SHEET_ID="1FYixZ61FlDGtxBhB7WhNOU2UhiLU61s8M4nkQoVP0pc";
 
-/* ===== TES VRAIES PHOTOS (ImgBB) ===== */
+/* ===== TES PHOTOS (à vérifier : dis-moi les erreurs) ===== */
 var PHOTOS={
  "#POT-001":"https://i.ibb.co/mVnDYmFF/IMG-20261221-WA0004.jpg",
  "#POT-002":"https://i.ibb.co/Dg4kzLZZ/IMG-20261221-WA0005.jpg",
@@ -307,7 +307,7 @@ function editPrice(sku,el,cur){
 }
 function addImg(sku){
   if(!canEditImg())return;
-  var url=prompt("Lien direct de la photo pour "+sku+" (ImgBB, Drive…) :",imgOv[sku]||"");
+  var url=prompt("Lien direct (i.ibb.co/...jpg) pour "+sku+" :",imgOv[sku]||"");
   if(url===null)return;
   imgOv[sku]=url.trim();
   localStorage.setItem(IMG_KEY,JSON.stringify(imgOv));render();toast("📷 Photo mise à jour pour "+sku);
