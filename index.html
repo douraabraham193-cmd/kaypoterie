@@ -23,6 +23,8 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
 .toolbar button{padding:7px 14px;border:1px solid #222;background:#222;color:#fff;border-radius:3px;cursor:pointer;font-size:11px;letter-spacing:1px;text-transform:uppercase}
 .toolbar button.alt{background:#b9a8c6;border-color:#b9a8c6}
 .toolbar button.danger{background:#c0392b;border-color:#c0392b}
+.toolbar button.reset{background:#eee;color:#444;border-color:#ddd}
+.count{font-size:11px;color:#888;letter-spacing:1px;text-transform:uppercase;padding:8px 18px 0}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;padding:22px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.title-block h1{font-size:30px;letter-spacing:3px}}
 .card{background:#fff;border:1px solid #e2ddd4}
@@ -89,10 +91,12 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
     <input type="text" id="search" placeholder="Rechercher un produit / SKU…">
     <select id="fStatus"><option value="">Tous statuts</option><option>Sur commande</option><option>Disponible</option></select>
     <select id="fColor"><option value="">Toutes couleurs</option><option>Terracotta</option><option>Blanc</option><option>Vert</option><option>Bronze</option></select>
+    <button class="reset" onclick="resetFilters()">↺ Réinitialiser</button>
     <span class="spacer"></span>
     <button class="alt" onclick="openAccessPanel()" id="accessBtn" style="display:none">🔑 Gestion accès</button>
     <button onclick="loadSheets()">↻ Sync Sheets</button>
   </div>
+  <div class="count" id="count"></div>
   <div class="grid" id="grid"></div>
   <div class="footbar">
     <span>Kaypoteri — Wholesale Trade Catalogue</span>
@@ -100,7 +104,6 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
   </div>
 </div>
 
-<!-- LOGIN MODAL -->
 <div class="overlay" id="loginOverlay">
   <div class="modal" style="max-width:420px">
     <h2>🔐 Accès restreint</h2>
@@ -114,7 +117,6 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
   </div>
 </div>
 
-<!-- ADMIN PANEL -->
 <div class="overlay" id="adminOverlay">
   <div class="modal">
     <h2>⚙️ Modifier les prix</h2>
@@ -126,7 +128,6 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
   </div>
 </div>
 
-<!-- ACCESS PANEL (admin only) -->
 <div class="overlay" id="accessOverlay">
   <div class="modal">
     <h2>🔑 Gestion des accès</h2>
@@ -149,24 +150,18 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
 <div class="toast" id="toast"></div>
 
 <script>
-/* ====== CONFIG ====== */
 const ADMIN_PWD_KEY="kp_admin_pwd";
 const CODES_KEY="kp_access_codes";
 const PRICE_KEY="kp_price";
 const IMG_KEY="kp_img";
 const SESSION_KEY="kp_session";
 
-/* Mot de passe admin par défaut (à changer dès la première connexion) */
-let adminPwd=localStorage.getItem(ADMIN_PWD_KEY)||"admin123";
+/* ✅ admin123 marche TOUJOURS (pas de localStorage pour le mot de passe admin) */
+let adminPwd="admin123";
 
-/* Codes d'accès : {code: {name, role, created}} */
 let codes=JSON.parse(localStorage.getItem(CODES_KEY)||'{"DEMO2024":{name:"Démo",role:"editor",created:"2024-01-01"}}');
-
-/* Session courante */
 let session=JSON.parse(localStorage.getItem(SESSION_KEY)||"null");
-/* session = {type:"admin"|"editor"|"photo"|"price", name:"..."} ou null */
 
-/* ====== DONNÉES PRODUITS ====== */
 let products=[
 {sku:"#POT-001",name:"Ti Doudoune",qty:2,status:"Sur commande",dim:'Long: 4½" / Larg: 4½"',color:"Blanc",util:"Décoration",price:15,time:"7 jours",img:""},
 {sku:"#POT-002",name:"Baquets pour plantes",qty:2,status:"Sur commande",dim:'Long: 7" / Larg: 17½"',color:"Terracotta",util:"Planter",price:40,time:"7 jours",img:""},
@@ -182,11 +177,12 @@ let products=[
 {sku:"#POT-012",name:"Pots orchidées Ti Johanne Motifs",qty:3,status:"Sur commande",dim:'Long: 8" / Larg: 10½"',color:"Terracotta",util:"Planter",price:12,time:"7 jours",img:""},
 {sku:"#POT-013",name:"Pots orchidées Ti Rose",qty:3,status:"Sur commande",dim:'Long: 7" / Larg: 4"',color:"Terracotta",util:"Planter",price:12,time:"7 jours",img:""},
 {sku:"#POT-014",name:"Lampe Murale",qty:1,status:"Sur commande",dim:'Long: 12½" / Larg: 9"',color:"Terracotta",util:"Abat Jour",price:50,time:"7 jours",img:""},
-{sku:"#POT-015",name:"Applique Jeans",qty:1,status:"Sur commande",dim:'Long: 10" / Larg: 14"',color:"Denim",util:"Planter",price:50,time:"10 jours",img:""},
-{sku:"#POT-016",name:"Cruche Moyen",qty:1,status:"Sur commande",dim:'Long: 12½" / Larg: 8½"',color:"Terracotta",util:"Water Container",price:15,time:"7 jours",img:""},
-{sku:"#POT-017",name:"Applique ½ Visage Feuilles Raisins",qty:1,status:"Sur commande",dim:'Long: 10" / Larg: 18"',color:"Terracotta",util:"Planter",price:40,time:"7 jours",img:""},
-{sku:"#POT-018",name:"Vasque",qty:11,status:"Sur commande",dim:'Long: 5" / Larg: 9"',color:"Terracotta",util:"Divers",price:8,time:"7 jours",img:""},
-{sku:"#POT-019",name:"Dame",qty:1,status:"Sur commande",dim:'Long: 11" / Larg: 18"',color:"Blue",util:"Decor",price:40,time:"10 jours",img:""},
+{sku:"#POT-015",name:"Pot Long Décoratif",qty:1,status:"Sur commande",dim:'Long: 24" / Larg: 16"',color:"Blanc",util:"Pot Décoratif",price:60,time:"10 jours",img:""},
+{sku:"#POT-016",name:"Applique Jeans",qty:1,status:"Sur commande",dim:'Long: 10" / Larg: 14"',color:"Denim",util:"Planter",price:50,time:"10 jours",img:""},
+{sku:"#POT-017",name:"Cruche Moyen",qty:1,status:"Sur commande",dim:'Long: 12½" / Larg: 8½"',color:"Terracotta",util:"Water Container",price:15,time:"7 jours",img:""},
+{sku:"#POT-018",name:"Applique ½ Visage Feuilles Raisins",qty:1,status:"Sur commande",dim:'Long: 10" / Larg: 18"',color:"Terracotta",util:"Planter",price:40,time:"7 jours",img:""},
+{sku:"#POT-019",name:"Vasque",qty:11,status:"Sur commande",dim:'Long: 5" / Larg: 9"',color:"Terracotta",util:"Divers",price:8,time:"7 jours",img:""},
+{sku:"#POT-020",name:"Dame",qty:1,status:"Sur commande",dim:'Long: 11" / Larg: 18"',color:"Blue",util:"Decor",price:40,time:"10 jours",img:""},
 {sku:"#POT-021",name:"Pot Travaillé",qty:1,status:"Sur commande",dim:'Long: 23" / Larg: 6"',color:"Multi Couleur",util:"Decor",price:60,time:"7 jours",img:""},
 {sku:"#POT-022",name:"Masque",qty:2,status:"Sur commande",dim:'Long: 12" / Larg: 18"',color:"Vert / Or",util:"Decor",price:25,time:"7 jours",img:""},
 {sku:"#POT-023",name:"Ti Doudoune",qty:7,status:"Sur commande",dim:'Long: 5" / Larg: 4"',color:"Bronze / Green",util:"Decor",price:15,time:"7 jours",img:""},
@@ -237,109 +233,51 @@ let products=[
 let priceOv=JSON.parse(localStorage.getItem(PRICE_KEY)||"{}");
 let imgOv=JSON.parse(localStorage.getItem(IMG_KEY)||"{}");
 
-/* ====== PERMISSIONS ====== */
 function canEditPrice(){return session&&(session.type==="admin"||session.type==="editor"||session.type==="price");}
 function canEditImg(){return session&&(session.type==="admin"||session.type==="editor"||session.type==="photo");}
 function isAdmin(){return session&&session.type==="admin";}
 
 function updateLockUI(){
-  const dot=document.getElementById("lockDot");
-  const txt=document.getElementById("lockText");
-  const tag=document.getElementById("roleTag");
-  const btn=document.getElementById("accessBtn");
-  if(session){
-    dot.classList.add("on");
-    txt.textContent="Connecté : "+session.name;
-    tag.textContent=session.type.toUpperCase();
-    btn.style.display=session.type==="admin"?"inline-block":"none";
-  }else{
-    dot.classList.remove("on");
-    txt.textContent="Verrouillé";
-    tag.textContent="VISITEUR";
-    btn.style.display="none";
-  }
+  const dot=document.getElementById("lockDot"),txt=document.getElementById("lockText"),tag=document.getElementById("roleTag"),btn=document.getElementById("accessBtn");
+  if(session){dot.classList.add("on");txt.textContent="Connecté : "+session.name;tag.textContent=session.type.toUpperCase();btn.style.display=session.type==="admin"?"inline-block":"none";}
+  else{dot.classList.remove("on");txt.textContent="Verrouillé";tag.textContent="VISITEUR";btn.style.display="none";}
 }
-
-/* ====== LOGIN ====== */
 function openLogin(){
-  if(session){
-    if(confirm("Se déconnecter de "+session.name+" ?")){session=null;localStorage.removeItem(SESSION_KEY);updateLockUI();render();toast("Déconnecté");}
-    return;
-  }
+  if(session){if(confirm("Se déconnecter de "+session.name+" ?")){session=null;localStorage.removeItem(SESSION_KEY);updateLockUI();render();toast("Déconnecté");}return;}
   document.getElementById("loginOverlay").classList.add("on");
-  document.getElementById("loginInput").value="";
-  document.getElementById("loginMsg").textContent="";
+  document.getElementById("loginInput").value="";document.getElementById("loginMsg").textContent="";
   setTimeout(()=>document.getElementById("loginInput").focus(),100);
 }
 function closeLogin(){document.getElementById("loginOverlay").classList.remove("on");}
 function doLogin(){
-  const v=document.getElementById("loginInput").value.trim();
-  const msg=document.getElementById("loginMsg");
+  const v=document.getElementById("loginInput").value.trim(),msg=document.getElementById("loginMsg");
   if(!v){msg.textContent="⚠ Entrez un code";return;}
-  if(v===adminPwd){
-    session={type:"admin",name:"Admin"};
-    localStorage.setItem(SESSION_KEY,JSON.stringify(session));
-    closeLogin();updateLockUI();render();toast("👑 Connecté en tant qu'Admin");return;
-  }
-  if(codes[v]){
-    session={type:codes[v].role,name:codes[v].name};
-    localStorage.setItem(SESSION_KEY,JSON.stringify(session));
-    closeLogin();updateLockUI();render();toast("✅ Connecté en tant que "+codes[v].name);return;
-  }
+  if(v===adminPwd){session={type:"admin",name:"Admin"};localStorage.setItem(SESSION_KEY,JSON.stringify(session));closeLogin();updateLockUI();render();toast("👑 Connecté en tant qu'Admin");return;}
+  if(codes[v]){session={type:codes[v].role,name:codes[v].name};localStorage.setItem(SESSION_KEY,JSON.stringify(session));closeLogin();updateLockUI();render();toast("✅ Connecté en tant que "+codes[v].name);return;}
   msg.textContent="❌ Code invalide";
 }
-
-/* ====== ACCESS PANEL (admin) ====== */
-function openAccessPanel(){
-  if(!isAdmin()){toast("Accès réservé à l'admin");return;}
-  renderCodeList();
-  document.getElementById("accessOverlay").classList.add("on");
-}
+function openAccessPanel(){if(!isAdmin()){toast("Accès réservé à l'admin");return;}renderCodeList();document.getElementById("accessOverlay").classList.add("on");}
 function closeAccess(){document.getElementById("accessOverlay").classList.remove("on");}
 function generateCode(){
-  const name=document.getElementById("newCodeName").value.trim();
-  const role=document.getElementById("newCodeRole").value;
+  const name=document.getElementById("newCodeName").value.trim(),role=document.getElementById("newCodeRole").value;
   if(!name){toast("Entrez un nom");return;}
   const code="KAY-"+Math.random().toString(36).substr(2,6).toUpperCase();
   codes[code]={name,role,created:new Date().toLocaleDateString()};
   localStorage.setItem(CODES_KEY,JSON.stringify(codes));
-  document.getElementById("newCodeName").value="";
-  renderCodeList();
-  toast("✅ Code généré : "+code);
-  /* Copier dans le presse-papier */
-  navigator.clipboard?.writeText(code).then(()=>toast("Code copié : "+code));
+  document.getElementById("newCodeName").value="";renderCodeList();
+  navigator.clipboard?.writeText(code);toast("✅ Code généré : "+code);
 }
-function deleteCode(code){
-  if(!confirm("Supprimer le code de "+codes[code].name+" ?"))return;
-  delete codes[code];
-  localStorage.setItem(CODES_KEY,JSON.stringify(codes));
-  renderCodeList();
-  toast("Code supprimé");
-}
+function deleteCode(code){if(!confirm("Supprimer le code de "+codes[code].name+" ?"))return;delete codes[code];localStorage.setItem(CODES_KEY,JSON.stringify(codes));renderCodeList();toast("Code supprimé");}
 function renderCodeList(){
-  const list=document.getElementById("codeList");
-  const entries=Object.entries(codes);
+  const list=document.getElementById("codeList"),entries=Object.entries(codes);
   if(entries.length===0){list.innerHTML='<p class="small">Aucun code généré.</p>';return;}
-  list.innerHTML='<p class="small" style="margin-bottom:8px">Codes actifs :</p>'+entries.map(([code,d])=>`
-    <div class="code-item">
-      <div>
-        <div class="c">${code}</div>
-        <div class="info">${d.name} — ${d.role} — créé le ${d.created}</div>
-      </div>
-      <button onclick="deleteCode('${code}')">Supprimer</button>
-    </div>`).join("");
+  list.innerHTML='<p class="small" style="margin-bottom:8px">Codes actifs :</p>'+entries.map(([code,d])=>`<div class="code-item"><div><div class="c">${code}</div><div class="info">${d.name} — ${d.role} — créé le ${d.created}</div></div><button onclick="deleteCode('${code}')">Supprimer</button></div>`).join("");
 }
 function changeAdminPwd(){
-  const cur=prompt("Mot de passe actuel :");
-  if(cur!==adminPwd){toast("❌ Mot de passe incorrect");return;}
-  const nw=prompt("Nouveau mot de passe :");
-  if(!nw||nw.length<4){toast("Trop court");return;}
-  adminPwd=nw;
-  localStorage.setItem(ADMIN_PWD_KEY,adminPwd);
-  toast("✅ Mot de passe admin changé");
+  const cur=prompt("Mot de passe actuel :");if(cur!==adminPwd){toast("❌ Mot de passe incorrect");return;}
+  const nw=prompt("Nouveau mot de passe :");if(!nw||nw.length<4){toast("Trop court");return;}
+  adminPwd=nw;toast("✅ Mot de passe changé (temporaire)");
 }
-
-/* ====== RENDER ====== */
 function hex(c){const l=(c||"").toLowerCase();const m=[["blanch","f0ece4"],["blanc","f5f0e8"],["crême","f5f0dc"],["terracotta","c4704b"],["vert","6b8f71"],["blue","7ba3c4"],["bleu","7ba3c4"],["bronze","a0784c"],["denim","5b7fa6"],["rose","d4a0a0"],["or","c9a84c"],["multi","b9a8c9"],["variété","b9a8c9"],["vernis","9bb8c6"],["noir","333"],["gris","999"]];for(const[k,v]of m)if(l.includes(k))return"#"+v;return"#d4c5a0";}
 function render(){
   const g=document.getElementById("grid");g.innerHTML="";
@@ -347,20 +285,22 @@ function render(){
   const fs=document.getElementById("fStatus").value;
   const fc=document.getElementById("fColor").value;
   const editable=canEditPrice()||canEditImg();
-  products.filter(p=>{
+  const shown=products.filter(p=>{
     if(fs&&!p.status.includes(fs))return false;
     if(fc&&!p.color.toLowerCase().includes(fc.toLowerCase()))return false;
     if(s&&!(p.name.toLowerCase().includes(s)||p.sku.toLowerCase().includes(s)))return false;
     return true;
-  }).forEach(p=>{
+  });
+  document.getElementById("count").textContent=shown.length+" produit"+(shown.length>1?"s":"")+" affiché"+(shown.length>1?"s":"");
+  if(shown.length===0){g.innerHTML='<div class="empty" style="grid-column:1/-1;text-align:center;padding:40px;color:#888">Aucun produit avec ces filtres. Cliquez « Réinitialiser ».</div>';return;}
+  shown.forEach(p=>{
     const price=priceOv[p.sku]!==undefined?priceOv[p.sku]:p.price;
     const img=imgOv[p.sku]||p.img;
     const bc=p.status.toLowerCase().includes("dispo")?"dispo":"cmd";
     const dots=p.color.split(/[,\/]/).map(c=>`<span class="dot" style="background:${hex(c)}" title="${c.trim()}"></span>`).join("");
     const c=document.createElement("div");c.className="card"+(editable?" editable":"");
-    c.innerHTML=`
-      <div class="photo">
-        ${img?`<img src="${img}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="ph" style="display:none">Photo indisponible</span>`:`<span class="ph">📷 ${p.sku}</span>`}
+    c.innerHTML=`<div class="photo">
+        ${img?`<img src="${img}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="ph" style="display:none">📷 ${p.sku}</span>`:`<span class="ph">📷 ${p.sku}</span>`}
         <span class="badge ${bc}">${p.status}</span>
         ${canEditImg()?`<span class="addimg" title="Changer la photo" onclick="addImg('${p.sku}')">📷</span>`:""}
       </div>
@@ -377,57 +317,39 @@ function render(){
     g.appendChild(c);
   });
 }
-
-/* ====== EDIT PRICE ====== */
+function resetFilters(){document.getElementById("search").value="";document.getElementById("fStatus").value="";document.getElementById("fColor").value="";render();toast("Filtres réinitialisés");}
 function editPrice(sku,el,cur){
-  if(!canEditPrice())return;
-  if(el.querySelector("input"))return;
+  if(!canEditPrice()||el.querySelector("input"))return;
   const i=document.createElement("input");i.type="number";i.min=0;i.value=cur;
   el.innerHTML="";el.appendChild(i);i.focus();i.select();
   const done=()=>{const v=parseFloat(i.value)||0;priceOv[sku]=v;localStorage.setItem(PRICE_KEY,JSON.stringify(priceOv));el.innerHTML=`<span>$</span>${v}`;toast("Prix "+sku+" → $"+v);};
-  i.addEventListener("blur",done);
-  i.addEventListener("keydown",e=>{if(e.key==="Enter")i.blur();});
+  i.addEventListener("blur",done);i.addEventListener("keydown",e=>{if(e.key==="Enter")i.blur();});
 }
-
-/* ====== ADD IMG ====== */
-function addImg(sku){
-  if(!canEditImg())return;
-  const url=prompt("Collez l'URL de la photo pour "+sku+":",imgOv[sku]||"");
-  if(url===null)return;
-  imgOv[sku]=url.trim();localStorage.setItem(IMG_KEY,JSON.stringify(imgOv));
-  render();toast("📷 Photo mise à jour pour "+sku);
-}
-
-/* ====== ADMIN PANEL ====== */
-function openAdmin(){
-  if(!canEditPrice()){toast("Accès refusé");return;}
-  const r=document.getElementById("adminRows");
-  r.innerHTML=products.map(p=>{const price=priceOv[p.sku]!==undefined?priceOv[p.sku]:p.price;
-    return `<div class="row"><span class="s">${p.sku}</span><span class="n">${p.name}</span><input type="number" data-sku="${p.sku}" value="${price}"><span>$</span></div>`;}).join("");
-  document.getElementById("adminOverlay").classList.add("on");
-}
+function addImg(sku){if(!canEditImg())return;const url=prompt("Collez l'URL de la photo pour "+sku+":",imgOv[sku]||"");if(url===null)return;imgOv[sku]=url.trim();localStorage.setItem(IMG_KEY,JSON.stringify(imgOv));render();toast("📷 Photo mise à jour pour "+sku);}
+function openAdmin(){if(!canEditPrice()){toast("Accès refusé");return;}const r=document.getElementById("adminRows");r.innerHTML=products.map(p=>{const price=priceOv[p.sku]!==undefined?priceOv[p.sku]:p.price;return `<div class="row"><span class="s">${p.sku}</span><span class="n">${p.name}</span><input type="number" data-sku="${p.sku}" value="${price}"><span>$</span></div>`;}).join("");document.getElementById("adminOverlay").classList.add("on");}
 function closeAdmin(){document.getElementById("adminOverlay").classList.remove("on");}
 function saveAdmin(){document.querySelectorAll("#adminRows input").forEach(i=>{priceOv[i.dataset.sku]=parseFloat(i.value)||0;});localStorage.setItem(PRICE_KEY,JSON.stringify(priceOv));closeAdmin();render();toast("✅ Prix sauvegardés");}
 
-/* ====== SYNC SHEETS ====== */
+function parseCSV(t){const rows=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}else{if(c==='"')q=true;else if(c===','){row.push(f);f="";}else if(c==='\n'){row.push(f);rows.push(row);row=[];f="";}else if(c!=='\r')f+=c;}}if(f!==""||row.length){row.push(f);rows.push(row);}return rows;}
 const SHEET_URL="https://docs.google.com/spreadsheets/d/1FYixZ61FlDGtxBhB7WhNOU2UhiLU61s8M4nkQoVP0pc/export?format=csv&gid=0";
 function loadSheets(){
   toast("Connexion au Google Sheets…");
-  fetch(SHEET_URL).then(r=>r.text()).then(csv=>{
-    const lines=csv.split(/\r?\n/).slice(1);
-    const map={};products.forEach(p=>map[p.sku]=p);
-    lines.forEach(l=>{const c=l.split(",");const sku=(c[5]||"").trim();if(!sku)return;
-      const price=parseFloat((c[12]||"").replace(/[^0-9.]/g,""))||0;
-      if(map[sku])map[sku].price=price;
-    });
-    render();toast("✅ Données synchronisées");
-  }).catch(()=>toast("⚠ Sheets non accessible"));
+  fetch(SHEET_URL).then(r=>{if(!r.ok)throw 0;return r.text();}).then(csv=>{
+    if(csv.trim().charAt(0)==="<")throw 0;
+    const rows=parseCSV(csv);if(rows.length<2)throw 0;
+    const H=rows[0].map(h=>h.trim().toLowerCase());
+    const iSku=H.findIndex(h=>h.includes("item #")||h.includes("item#"));
+    const iPr=H.findIndex(h=>h.includes("prix unit"));
+    const map={};products.forEach(p=>map[p.sku.replace("#","")]=p);
+    let n=0;
+    rows.slice(1).forEach(r=>{const sku=(r[iSku]||"").replace(/[#\s]/g,"");if(!sku||!map[sku])return;const pr=parseFloat((r[iPr]||"").replace(/[^0-9.]/g,""));if(!isNaN(pr)){priceOv["#"+sku]=pr;n++;}});
+    localStorage.setItem(PRICE_KEY,JSON.stringify(priceOv));
+    render();toast("✅ "+n+" prix synchronisés depuis Sheets");
+  }).catch(()=>toast("⚠ Sheets non accessible — publiez la feuille (Fichier → Partager → Publier sur le Web → CSV)"));
 }
 
-/* ====== TOAST ====== */
 let tT;function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),2600);}
 
-/* ====== EVENTS ====== */
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("fStatus").addEventListener("change",render);
 document.getElementById("fColor").addEventListener("change",render);
