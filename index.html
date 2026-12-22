@@ -109,7 +109,25 @@ var priceOv=JSON.parse(localStorage.getItem(PRICE_KEY)||"{}");
 var imgOv=JSON.parse(localStorage.getItem(IMG_KEY)||"{}");
 var SHEET_URL="https://docs.google.com/spreadsheets/d/1FYixZ61FlDGtxBhB7WhNOU2UhiLU61s8M4nkQoVP0pc/export?format=csv&gid=0";
 
-/* Photos d'exemple PUBLIQUES (marchent sans rien uploader) */
+var RAW="https://raw.githubusercontent.com/douraabraham193-cmd/kaypoterie/main/";
+
+/* ===== TES VRAIES PHOTOS (noms exacts uploadés sur GitHub) ===== */
+/* Si une photo est au mauvais produit, change simplement le nom ici */
+var IMG={
+ "#POT-001":RAW+"IMG-20261221-WA0004.jpg",   /* Ti Doudoune */
+ "#POT-002":RAW+"IMG-20261221-WA0005.jpg",   /* Baquets */
+ "#POT-003":RAW+"IMG-20261221-WA0003.jpg",   /* Paniers Tressés */
+ "#POT-004":RAW+"IMG-20261221-WA0007.jpg",   /* Applique Masque Décoratif */
+ "#POT-005":RAW+"IMG-20261221-WA0008.jpg",   /* Applique Masque Visage Complet */
+ "#POT-006":RAW+"IMG-20261221-WA0009.jpg",   /* Applique 1/2 Visage */
+ "#POT-007":RAW+"IMG-20261221-WA0010.jpg",   /* Applique 1/2 Visage */
+ "#POT-008":RAW+"IMG-20261221-WA0011.jpg",   /* Applique Fesses */
+ "#POT-009":RAW+"IMG-20261221-WA0012.jpg",   /* Pot bordure dentelée */
+ "#POT-011":RAW+"IMG-20261221-WA0013.jpg",   /* Pots orchidées Ti Johanne */
+ "#POT-013":RAW+"IMG-20261221-WA0006.jpg"    /* Pots orchidées Ti Rose */
+};
+
+/* Photos de secours (marchent même si un fichier GitHub manque) */
 var DEMO={
  planter:'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=700&q=70',
  masque:'https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?auto=format&fit=crop&w=700&q=70',
@@ -271,11 +289,14 @@ function render(){
   for(var i=0;i<shown.length;i++){
     var p=shown[i];
     var price=(priceOv[p.sku]!==undefined)?priceOv[p.sku]:p.price;
-    var img=imgOv[p.sku]||p.img||DEMO[catOf(p)]||"";
+    var cat=catOf(p);
+    var main=imgOv[p.sku]||IMG[p.sku]||DEMO[cat]||"";
+    var fb=DEMO[cat]||"";
     var bc=p.status.toLowerCase().indexOf("dispo")>-1?"dispo":"cmd";
     var parts=(p.color||"").split(/[,\/]/),dots="";
     for(var j=0;j<parts.length;j++){dots+='<span class="dot" style="background:'+hex(parts[j])+'" title="'+parts[j].trim()+'"></span>';}
-    var photo='<div class="photo">'+(img?'<img src="'+img+'" onerror="this.style.display=\'none\'">':'<span class="ph">📷 '+p.sku+'</span>')+'<span class="badge '+bc+'">'+p.status+'</span>'+(canEditImg()?'<span class="addimg" onclick="addImg(\''+p.sku+'\')">📷</span>':'')+'</div>';
+    var imgTag=main?'<img src="'+main+'" data-fb="'+fb+'" onerror="if(!this.dataset.tried&&this.dataset.fb){this.dataset.tried=1;this.src=this.dataset.fb;}else{this.style.display=\'none\'}">':'<span class="ph">📷 '+p.sku+'</span>';
+    var photo='<div class="photo">'+imgTag+'<span class="badge '+bc+'">'+p.status+'</span>'+(canEditImg()?'<span class="addimg" onclick="addImg(\''+p.sku+'\')">📷</span>':'')+'</div>';
     var priceCell=canEditPrice()?'<span class="price" onclick="editPrice(\''+p.sku+'\',this,'+price+')"><span>$</span>'+price+'</span>':'<span class="price"><span>$</span>'+price+'</span>';
     html+='<div class="card'+(editable?' editable':'')+'">'+photo+'<div class="body"><div class="sku">SKU: '+p.sku+'</div><div class="name">'+p.name+'</div><div class="dim">'+p.dim+'</div><div class="dots">'+dots+'</div><div class="foot"><span class="meta">Qté '+p.qty+' | '+p.util+' | '+p.time+'</span>'+priceCell+'</div></div></div>';
   }
