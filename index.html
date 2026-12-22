@@ -27,12 +27,12 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;padding:22px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.title-block h1{font-size:30px;letter-spacing:3px}}
 .card{background:#fff;border:1px solid #e2ddd4}
-.card .photo{height:280px;background:linear-gradient(135deg,#efe9df,#e6ded2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.card .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:0;background:#efe9df}
+.card .photo{height:300px;background:#e9e4da;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.card .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .card .photo .ph{color:#b9b1a6;font-size:12px;letter-spacing:2px;text-transform:uppercase;position:relative;z-index:1}
-.card .photo .badge{position:absolute;top:10px;left:10px;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:2px;z-index:2;background:rgba(255,255,255,.85)}
+.card .photo .badge{position:absolute;top:10px;left:10px;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:2px;z-index:2;background:rgba(255,255,255,.9)}
 .badge.dispo{color:#3f6b3a}.badge.cmd{color:#8a6a1e}
-.card .photo .addimg{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.9);border:1px solid #d5cfc5;border-radius:3px;font-size:13px;padding:3px 7px;cursor:pointer;display:none;z-index:2}
+.card .photo .addimg{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.95);border:1px solid #d5cfc5;border-radius:3px;font-size:14px;padding:4px 8px;cursor:pointer;display:none;z-index:2}
 .card.editable .addimg{display:block}
 .card .body{padding:16px 18px}
 .card .sku{font-size:11px;color:#888;letter-spacing:.5px;margin-bottom:4px}
@@ -42,25 +42,31 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
 .card .dot{width:16px;height:16px;border-radius:50%;border:1px solid #d5cfc5}
 .card .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding-top:12px}
 .card .meta{font-size:11px;color:#555;text-transform:uppercase;letter-spacing:.5px}
-.card .price{font-size:22px;font-weight:700;color:#7a5a8a;cursor:default;position:relative}
-.card.editable .price{cursor:pointer}
-.card .price input{width:78px;font-size:18px;font-weight:700;color:#7a5a8a;border:2px solid #b9a8c6;border-radius:4px;padding:3px 6px;text-align:right}
+.card .price{font-size:22px;font-weight:700;color:#7a5a8a}
 .footbar{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-top:1px solid #d8d2c8;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#555}
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;align-items:center;justify-content:center}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;align-items:center;justify-content:center;padding:14px}
 .overlay.on{display:flex}
-.modal{background:#fff;width:92%;max-width:620px;max-height:85vh;overflow:auto;padding:28px;border-radius:6px}
-.modal h2{font-size:18px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
-.modal .row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0f0f0}
-.modal .row .s{width:84px;font-size:11px;color:#999}
-.modal .row .n{flex:1;font-size:13px}
-.modal .row input{width:80px;text-align:right;padding:6px;border:1px solid #ddd;border-radius:3px}
-.modal .actions{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
-.modal .actions button{padding:10px 20px;border:none;border-radius:4px;cursor:pointer;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.modal{background:#fff;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:24px;border-radius:6px}
+.modal h2{font-size:16px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.modal .actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.modal .actions button{flex:1;min-width:120px;padding:11px;border:none;border-radius:4px;cursor:pointer;font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
 .modal .save{background:#b9a8c6;color:#fff}
 .modal .close{background:#eee;color:#444}
-.modal input[type=password],.modal input[type=text]{width:100%;padding:10px;border:1px solid #ddd;border-radius:4px;margin-bottom:10px;font-size:14px}
-.toast{position:fixed;bottom:24px;right:24px;background:#222;color:#fff;padding:12px 20px;border-radius:4px;font-size:13px;opacity:0;transform:translateY(20px);transition:.3s;z-index:99}
-.toast.on{opacity:1;transform:translateY(0)}
+.modal .danger{background:#c0392b;color:#fff}
+.lbl{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#888;margin:12px 0 4px;font-weight:700}
+.inp{width:100%;padding:9px 10px;border:1px solid #ddd;border-radius:4px;font-size:14px}
+.row2{display:flex;gap:10px}.row2>div{flex:1}
+.arow{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0f0f0}
+.arow .th{width:52px;height:52px;border:1px solid #e2ddd4;background:#efece6;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;font-size:18px}
+.arow .th img{width:100%;height:100%;object-fit:cover}
+.arow .info{flex:1}.arow .info b{display:block;font-size:13px;text-transform:uppercase}
+.arow .info small{color:#999;font-size:11px}
+.arow button{padding:7px 12px;border:1px solid #b9a8c6;background:#f3eef6;color:#7a5a8a;border-radius:4px;cursor:pointer;font-size:11px;font-weight:700;text-transform:uppercase}
+#photoPreview{width:100%;max-height:240px;object-fit:contain;background:#f6f3ee;border:1px dashed #d5cfc5;border-radius:4px;margin-top:10px;display:none}
+#fileInput{display:none}
+.tip{font-size:11px;color:#888;margin-top:10px;line-height:1.5}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#222;color:#fff;padding:12px 20px;border-radius:4px;font-size:13px;opacity:0;transition:.3s;z-index:99;max-width:90%;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -76,7 +82,7 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
     <select id="fStatus"><option value="">Tous statuts</option><option>Sur commande</option><option>Disponible</option></select>
     <select id="fColor"><option value="">Toutes couleurs</option><option>Terracotta</option><option>Blanc</option><option>Vert</option><option>Bronze</option></select>
     <button class="reset" onclick="resetFilters()">↺ Réinitialiser</button>
-    <button class="alt" id="priceBtn" style="display:none" onclick="openAdmin()">⚙ Prix</button>
+    <button class="alt" id="editBtn" style="display:none" onclick="openAdmin()">✎ Gérer produits & photos</button>
     <span class="spacer"></span>
     <button onclick="loadSheets()">↻ Sync Google</button>
   </div>
@@ -85,23 +91,58 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
   <div class="footbar"><span>Kaypoteri — Wholesale Trade Catalogue</span><span>Page 01 / Autumn–Winter<br>For Trade Inquiries</span></div>
 </div>
 
-<div class="overlay" id="loginOverlay"><div class="modal" style="max-width:420px">
+<div class="overlay" id="loginOverlay"><div class="modal" style="max-width:400px">
   <h2>🔐 Accès restreint</h2>
-  <p style="font-size:13px;color:#666;margin-bottom:14px">Code d'accès pour modifier prix et photos.</p>
-  <input type="password" id="loginInput" placeholder="Code d'accès…" onkeydown="if(event.key==='Enter')doLogin()">
+  <p style="font-size:13px;color:#666;margin-bottom:12px">Code d'accès pour modifier prix et photos.</p>
+  <input type="password" id="loginInput" class="inp" placeholder="Code d'accès…" onkeydown="if(event.key==='Enter')doLogin()">
   <div class="actions"><button class="save" onclick="doLogin()">Se connecter</button><button class="close" onclick="closeLogin()">Annuler</button></div>
-  <p style="font-size:11px;color:#888;margin-top:12px" id="loginMsg"></p>
+  <p class="tip" id="loginMsg"></p>
 </div></div>
 
 <div class="overlay" id="adminOverlay"><div class="modal">
-  <h2>⚙️ Modifier les prix</h2>
-  <div id="adminRows"></div>
-  <div class="actions"><button class="save" onclick="saveAdmin()">💾 Sauvegarder</button><button class="close" onclick="closeAdmin()">Fermer</button></div>
+  <h2>✎ Gérer les produits</h2>
+  <button class="save" style="width:100%;padding:12px;border:none;border-radius:4px;cursor:pointer;font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700;background:#b9a8c6;color:#fff" onclick="openForm(null)">+ Ajouter un produit</button>
+  <div id="adminList" style="margin-top:12px;max-height:300px;overflow:auto"></div>
+  <div class="actions">
+    <button class="save" onclick="exportHTML()">💾 Télécharger le site avec mes photos</button>
+    <button class="close" onclick="closeAdmin()">Fermer</button>
+  </div>
+  <p class="tip">⚠ Après avoir ajouté/modifié des photos : clique <b>💾 Télécharger</b>, puis remplace le fichier <b>index.html</b> sur GitHub. Sans ça, tes photos ne sont visibles que sur TON téléphone.</p>
+</div></div>
+
+<div class="overlay" id="formOverlay"><div class="modal">
+  <h2 id="formTitle">Modifier</h2>
+  <label class="lbl">Nom du produit</label><input id="fName" class="inp">
+  <div class="row2">
+    <div><label class="lbl">Prix ($)</label><input id="fPrice" class="inp" type="number"></div>
+    <div><label class="lbl">Délai (jours)</label><input id="fTime" class="inp" type="number"></div>
+  </div>
+  <div class="row2">
+    <div><label class="lbl">Dimensions</label><input id="fDim" class="inp"></div>
+    <div><label class="lbl">Couleur</label><input id="fCol" class="inp"></div>
+  </div>
+  <div class="row2">
+    <div><label class="lbl">Type</label><select id="fUtil" class="inp"><option>Planter</option><option>Décoration</option><option>Décor</option><option>Water Container</option><option>Abat Jour</option><option>Service / Decor</option><option>Décor Jardin</option><option>Décor à Accrocher</option><option>Décor / Vase</option><option>Sculpture / Decor</option><option>Planter / Décor</option><option>Divers</option></select></div>
+    <div><label class="lbl">Statut</label><select id="fStat" class="inp"><option>Sur commande</option><option>Disponible</option></select></div>
+  </div>
+  <label class="lbl">Photo</label>
+  <div class="actions" style="margin-top:0">
+    <button class="save" onclick="document.getElementById('fileInput').click()">📁 Choisir (Photos / Drive)</button>
+    <button class="close" onclick="clearPhoto()">✖ Retirer la photo</button>
+  </div>
+  <input id="fileInput" type="file" accept="image/*" onchange="handleFile(this)">
+  <input id="fUrl" class="inp" placeholder="…ou collez un lien (i.ibb.co/...jpg)" style="margin-top:8px" oninput="previewUrl(this.value)">
+  <img id="photoPreview">
+  <div class="actions">
+    <button class="save" onclick="saveProduct()">💾 Enregistrer</button>
+    <button class="close" onclick="closeForm()">Annuler</button>
+  </div>
 </div></div>
 
 <div class="toast" id="toast"></div>
 
 <script>
+var SRC_HTML="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
 var ADMIN="admin123";
 var PRICE_KEY="kp_price",IMG_KEY="kp_img",SESSION_KEY="kp_session";
 var session=JSON.parse(localStorage.getItem(SESSION_KEY)||"null");
@@ -109,7 +150,6 @@ var priceOv=JSON.parse(localStorage.getItem(PRICE_KEY)||"{}");
 var imgOv=JSON.parse(localStorage.getItem(IMG_KEY)||"{}");
 var SHEET_ID="1FYixZ61FlDGtxBhB7WhNOU2UhiLU61s8M4nkQoVP0pc";
 
-/* ===== TES PHOTOS (à vérifier : dis-moi les erreurs) ===== */
 var PHOTOS={
  "#POT-001":"https://i.ibb.co/mVnDYmFF/IMG-20261221-WA0004.jpg",
  "#POT-002":"https://i.ibb.co/Dg4kzLZZ/IMG-20261221-WA0005.jpg",
@@ -124,15 +164,7 @@ var PHOTOS={
  "#POT-013":"https://i.ibb.co/ZzQ7R7X6/IMG-20261221-WA0006.jpg"
 };
 
-var DEMO={
- planter:'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=700&q=70',
- masque:'https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?auto=format&fit=crop&w=700&q=70',
- decor:'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=700&q=70',
- sculpture:'https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=700&q=70',
- fontaine:'https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=700&q=70',
- service:'https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=700&q=70',
- lampe:'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=70',
- panier:'https://images.unsplash.com/photo-1590422749897-3d1a4f80f91e?auto=format&fit=crop&w=700&q=70'};
+var DEMO={planter:'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=700&q=70',masque:'https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?auto=format&fit=crop&w=700&q=70',decor:'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=700&q=70',sculpture:'https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=700&q=70',fontaine:'https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=700&q=70',service:'https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=700&q=70',lampe:'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=70',panier:'https://images.unsplash.com/photo-1590422749897-3d1a4f80f91e?auto=format&fit=crop&w=700&q=70'};
 
 function catOf(p){var u=(p.util||"").toLowerCase();var n=(p.name||"").toLowerCase();
  if(u.indexOf("fontaine")>-1)return"fontaine";
@@ -212,6 +244,7 @@ var FALLBACK=[
 {sku:"#POT-065",name:"Buste avec Épaules",qty:0,status:"Sur commande",dim:'7 x 6 1/2',color:"Terracotta",util:"Décor / Vase",price:20,time:"7 jours"}
 ];
 var products=FALLBACK.slice();
+var editingSku=null,tempImg=null;
 
 function parseCSV(t){var rows=[],row=[],f="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}else{if(c==='"')q=true;else if(c===','){row.push(f);f="";}else if(c==='\n'){row.push(f);rows.push(row);row=[];f="";}else if(c!=='\r')f+=c;}}if(f!==""||row.length){row.push(f);rows.push(row);}return rows;}
 function findIdx(H,keys){for(var i=0;i<H.length;i++){for(var k=0;k<keys.length;k++){if(H[i].indexOf(keys[k])>-1)return i;}}return -1;}
@@ -220,41 +253,29 @@ function loadSheets(){
   toast("Connexion à Google Sheets…");
   fetch("https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/export?format=csv&gid=0").then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(csv){
     if(csv.trim().charAt(0)==="<")throw 0;
-    var rows=parseCSV(csv);
-    var hIdx=-1;
+    var rows=parseCSV(csv);var hIdx=-1;
     for(var i=0;i<Math.min(rows.length,8);i++){var j=rows[i].join(" ").toLowerCase();if(j.indexOf("item")>-1&&(j.indexOf("description")>-1||j.indexOf("desc")>-1)){hIdx=i;break;}}
     if(hIdx<0)throw 0;
     var H=rows[hIdx].map(function(h){return h.trim().toLowerCase();});
-    var iSku=findIdx(H,["item #","item#","item"]);
-    var iDesc=findIdx(H,["description","desc","nom","produit"]);
-    var iStatus=findIdx(H,["statut","status"]);
-    var iDim=findIdx(H,["dimension","dim","taille"]);
-    var iColor=findIdx(H,["couleur","color"]);
-    var iUtil=findIdx(H,["utilit","util","type"]);
-    var iPrice=findIdx(H,["prix","price"]);
-    var iTime=findIdx(H,["temps","time","délai"]);
-    var iQty=findIdx(H,["quantit","qty","stock"]);
-    var iPhoto=findIdx(H,["photo","image"]);
+    var iSku=findIdx(H,["item"]),iDesc=findIdx(H,["description","desc","nom","produit"]),iStatus=findIdx(H,["statut","status"]),iDim=findIdx(H,["dimension","dim","taille"]),iColor=findIdx(H,["couleur","color"]),iUtil=findIdx(H,["utilit","util","type"]),iPrice=findIdx(H,["prix","price"]),iTime=findIdx(H,["temps","time","délai"]),iQty=findIdx(H,["quantit","qty","stock"]),iPhoto=findIdx(H,["photo","image"]);
     var list=[];
     for(var k=hIdx+1;k<rows.length;k++){var r=rows[k];if(!r)continue;
-      var sku=(r[iSku]||"").replace(/[#\s]/g,"");if(!sku)continue;
-      var desc=(r[iDesc]||"").trim();if(!desc)continue;
+      var sku=(r[iSku]||"").replace(/[#\s]/g,"");if(!sku)continue;var desc=(r[iDesc]||"").trim();if(!desc)continue;
       list.push({sku:"#"+sku,name:desc,qty:parseInt(r[iQty]||"0")||0,status:(r[iStatus]||"Sur commande").trim(),dim:(r[iDim]||"").trim(),color:(r[iColor]||"").trim(),util:(r[iUtil]||"").trim(),price:parseFloat((r[iPrice]||"").replace(/[^0-9.]/g,""))||0,time:(r[iTime]||"7 jours").trim(),img:(iPhoto>=0?r[iPhoto]:"").trim()});
     }
-    if(list.length){products=list;render();toast("✅ "+products.length+" produits depuis Google");}
+    if(list.length){products=list;render();renderAdmin();toast("✅ "+products.length+" produits depuis Google");}
     else{render();toast("⚠ Sheets vide — produits embarqués");}
   }).catch(function(){render();toast("⚠ Sheets non accessible — publiez en CSV");});
 }
 
-function canEditPrice(){return session&&(session.type==="admin"||session.type==="editor"||session.type==="price");}
-function canEditImg(){return session&&(session.type==="admin"||session.type==="editor"||session.type==="photo");}
+function canEdit(){return session&&session.type==="admin";}
 function updateLockUI(){
-  var dot=document.getElementById("lockDot"),txt=document.getElementById("lockText"),tag=document.getElementById("roleTag"),pb=document.getElementById("priceBtn");
-  if(session){dot.classList.add("on");txt.textContent="Connecté : "+session.name;tag.textContent=session.type.toUpperCase();pb.style.display=canEditPrice()?"inline-block":"none";}
-  else{dot.classList.remove("on");txt.textContent="Verrouillé";tag.textContent="VISITEUR";pb.style.display="none";}
+  var dot=document.getElementById("lockDot"),txt=document.getElementById("lockText"),tag=document.getElementById("roleTag"),eb=document.getElementById("editBtn");
+  if(session){dot.classList.add("on");txt.textContent="Connecté : "+session.name;tag.textContent=session.type.toUpperCase();eb.style.display=canEdit()?"inline-block":"none";}
+  else{dot.classList.remove("on");txt.textContent="Verrouillé";tag.textContent="VISITEUR";eb.style.display="none";}
 }
 function openLogin(){
-  if(session){if(confirm("Se déconnecter de "+session.name+" ?")){session=null;localStorage.removeItem(SESSION_KEY);updateLockUI();render();toast("Déconnecté");}return;}
+  if(session){if(confirm("Se déconnecter ?")){session=null;localStorage.removeItem(SESSION_KEY);updateLockUI();render();toast("Déconnecté");}return;}
   document.getElementById("loginOverlay").classList.add("on");
   document.getElementById("loginInput").value="";document.getElementById("loginMsg").textContent="";
   setTimeout(function(){document.getElementById("loginInput").focus();},100);
@@ -262,18 +283,18 @@ function openLogin(){
 function closeLogin(){document.getElementById("loginOverlay").classList.remove("on");}
 function doLogin(){
   var v=document.getElementById("loginInput").value.trim(),msg=document.getElementById("loginMsg");
-  if(!v){msg.textContent="⚠ Entrez un code";return;}
-  if(v===ADMIN){session={type:"admin",name:"Admin"};localStorage.setItem(SESSION_KEY,JSON.stringify(session));closeLogin();updateLockUI();render();toast("👑 Connecté en tant qu'Admin");return;}
+  if(v===ADMIN){session={type:"admin",name:"Admin"};localStorage.setItem(SESSION_KEY,JSON.stringify(session));closeLogin();updateLockUI();render();toast("👑 Connecté en Admin");return;}
   msg.textContent="❌ Code invalide";
 }
 function hex(c){var l=(c||"").toLowerCase();var m=[["blanch","f0ece4"],["blanc","f5f0e8"],["crême","f5f0dc"],["terracotta","c4704b"],["vert","6b8f71"],["blue","7ba3c4"],["bleu","7ba3c4"],["bronze","a0784c"],["denim","5b7fa6"],["rose","d4a0a0"],["or","c9a84c"],["multi","b9a8c9"],["variété","b9a8c9"],["vernis","9bb8c6"]];for(var i=0;i<m.length;i++){if(l.indexOf(m[i][0])>-1)return "#"+m[i][1];}return "#d4c5a0";}
+
+function getImg(p){return imgOv[p.sku]||p.img||PHOTOS[p.sku]||DEMO[catOf(p)]||"";}
 
 function render(){
   var g=document.getElementById("grid");g.innerHTML="";
   var s=document.getElementById("search").value.toLowerCase();
   var fs=document.getElementById("fStatus").value;
   var fc=document.getElementById("fColor").value;
-  var editable=canEditPrice()||canEditImg();
   var shown=products.filter(function(p){
     if(fs&&p.status.indexOf(fs)<0)return false;
     if(fc&&p.color.toLowerCase().indexOf(fc.toLowerCase())<0)return false;
@@ -286,41 +307,106 @@ function render(){
   for(var i=0;i<shown.length;i++){
     var p=shown[i];
     var price=(priceOv[p.sku]!==undefined)?priceOv[p.sku]:p.price;
-    var img=imgOv[p.sku]||p.img||PHOTOS[p.sku]||DEMO[catOf(p)]||"";
+    var img=getImg(p);
     var bc=p.status.toLowerCase().indexOf("dispo")>-1?"dispo":"cmd";
     var parts=(p.color||"").split(/[,\/]/),dots="";
     for(var j=0;j<parts.length;j++){dots+='<span class="dot" style="background:'+hex(parts[j])+'" title="'+parts[j].trim()+'"></span>';}
     var imgTag=img?'<img src="'+img+'" onerror="this.style.display=\'none\'">':'<span class="ph">📷 '+p.sku+'</span>';
-    var photo='<div class="photo">'+imgTag+'<span class="badge '+bc+'">'+p.status+'</span>'+(canEditImg()?'<span class="addimg" onclick="addImg(\''+p.sku+'\')">📷</span>':'')+'</div>';
-    var priceCell=canEditPrice()?'<span class="price" onclick="editPrice(\''+p.sku+'\',this,'+price+')"><span>$</span>'+price+'</span>':'<span class="price"><span>$</span>'+price+'</span>';
-    html+='<div class="card'+(editable?' editable':'')+'">'+photo+'<div class="body"><div class="sku">SKU: '+p.sku+'</div><div class="name">'+p.name+'</div><div class="dim">'+p.dim+'</div><div class="dots">'+dots+'</div><div class="foot"><span class="meta">Qté '+p.qty+' | '+p.util+' | '+p.time+'</span>'+priceCell+'</div></div></div>';
+    var photo='<div class="photo">'+imgTag+'<span class="badge '+bc+'">'+p.status+'</span>'+(canEdit()?'<span class="addimg" onclick="openForm(\''+p.sku+'\')">📷</span>':'')+'</div>';
+    html+='<div class="card'+(canEdit()?' editable':'')+'">'+photo+'<div class="body"><div class="sku">SKU: '+p.sku+'</div><div class="name">'+p.name+'</div><div class="dim">'+p.dim+'</div><div class="dots">'+dots+'</div><div class="foot"><span class="meta">Qté '+p.qty+' | '+p.util+' | '+p.time+'</span><span class="price">$'+price+'</span></div></div></div>';
   }
   g.innerHTML=html;
 }
 function resetFilters(){document.getElementById("search").value="";document.getElementById("fStatus").value="";document.getElementById("fColor").value="";render();toast("Filtres réinitialisés");}
-function editPrice(sku,el,cur){
-  if(!canEditPrice()||el.querySelector("input"))return;
-  var i=document.createElement("input");i.type="number";i.min=0;i.value=cur;
-  el.innerHTML="";el.appendChild(i);i.focus();i.select();
-  var done=function(){var v=parseFloat(i.value)||0;priceOv[sku]=v;localStorage.setItem(PRICE_KEY,JSON.stringify(priceOv));el.innerHTML='<span>$</span>'+v;toast("Prix "+sku+" → $"+v);};
-  i.addEventListener("blur",done);i.addEventListener("keydown",function(e){if(e.key==="Enter")i.blur();});
-}
-function addImg(sku){
-  if(!canEditImg())return;
-  var url=prompt("Lien direct (i.ibb.co/...jpg) pour "+sku+" :",imgOv[sku]||"");
-  if(url===null)return;
-  imgOv[sku]=url.trim();
-  localStorage.setItem(IMG_KEY,JSON.stringify(imgOv));render();toast("📷 Photo mise à jour pour "+sku);
-}
-function openAdmin(){
-  if(!canEditPrice()){toast("Accès refusé");return;}
-  var r=document.getElementById("adminRows"),html="";
-  for(var i=0;i<products.length;i++){var p=products[i];var price=(priceOv[p.sku]!==undefined)?priceOv[p.sku]:p.price;
-    html+='<div class="row"><span class="s">'+p.sku+'</span><span class="n">'+p.name+'</span><input type="number" data-sku="'+p.sku+'" value="'+price+'"><span>$</span></div>';}
-  r.innerHTML=html;document.getElementById("adminOverlay").classList.add("on");
-}
+
+function openAdmin(){if(!canEdit()){toast("Accès refusé");return;}renderAdmin();document.getElementById("adminOverlay").classList.add("on");}
 function closeAdmin(){document.getElementById("adminOverlay").classList.remove("on");}
-function saveAdmin(){var inputs=document.querySelectorAll("#adminRows input");for(var i=0;i<inputs.length;i++){priceOv[inputs[i].getAttribute("data-sku")]=parseFloat(inputs[i].value)||0;}localStorage.setItem(PRICE_KEY,JSON.stringify(priceOv));closeAdmin();render();toast("✅ Prix sauvegardés");}
+function renderAdmin(){
+  var html="";
+  for(var i=0;i<products.length;i++){var p=products[i];var img=getImg(p);
+    html+='<div class="arow"><div class="th">'+(img?'<img src="'+img+'">':'📷')+'</div><div class="info"><b>'+p.name+'</b><small>'+p.sku+' · $'+p.price+' · '+p.time+'</small></div><button onclick="openForm(\''+p.sku+'\')">✎ Modifier</button></div>';
+  }
+  document.getElementById("adminList").innerHTML=html;
+}
+function openForm(sku){
+  editingSku=sku;tempImg=null;
+  document.getElementById("photoPreview").style.display="none";
+  document.getElementById("fileInput").value="";
+  document.getElementById("fUrl").value="";
+  if(sku){
+    var p=products.find(function(x){return x.sku===sku;});
+    document.getElementById("formTitle").textContent="Modifier "+sku;
+    document.getElementById("fName").value=p.name;
+    document.getElementById("fPrice").value=(p.price===0||p.price?"":"");
+    if(p.price)document.getElementById("fPrice").value=p.price;
+    document.getElementById("fTime").value=parseInt(p.time)||7;
+    document.getElementById("fDim").value=p.dim;
+    document.getElementById("fCol").value=p.color;
+    document.getElementById("fUtil").value=p.util;
+    document.getElementById("fStat").value=p.status;
+    var cur=imgOv[sku]||p.img||PHOTOS[sku]||"";
+    if(cur){var pv=document.getElementById("photoPreview");pv.src=cur;pv.style.display="block";tempImg=cur;
+      if(/^https?:/.test(cur)&&!/^data:/.test(cur))document.getElementById("fUrl").value=cur;}
+  }else{
+    document.getElementById("formTitle").textContent="Ajouter un produit";
+    ["fName","fPrice","fDim","fCol"].forEach(function(id){document.getElementById(id).value="";});
+    document.getElementById("fTime").value=7;
+  }
+  document.getElementById("formOverlay").classList.add("on");
+}
+function closeForm(){document.getElementById("formOverlay").classList.remove("on");}
+function previewUrl(v){
+  if(!v){document.getElementById("photoPreview").style.display="none";return;}
+  var pv=document.getElementById("photoPreview");pv.src=v;pv.style.display="block";
+  pv.onload=function(){tempImg=v.trim();};
+}
+function clearPhoto(){tempImg="";document.getElementById("photoPreview").style.display="none";document.getElementById("fUrl").value="";document.getElementById("fileInput").value="";}
+function handleFile(inp){
+  var f=inp.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      var max=800,sc=Math.min(1,max/Math.max(im.width,im.height));
+      var c=document.createElement("canvas");
+      c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      tempImg=c.toDataURL("image/jpeg",0.82);
+      var pv=document.getElementById("photoPreview");pv.src=tempImg;pv.style.display="block";
+      document.getElementById("fUrl").value="";
+    };
+    im.src=r.result;
+  };
+  r.readAsDataURL(f);
+}
+function saveProduct(){
+  var nm=document.getElementById("fName").value.trim();
+  if(!nm){toast("Nom requis !");return;}
+  var d={name:nm,price:parseFloat(document.getElementById("fPrice").value)||0,time:(parseInt(document.getElementById("fTime").value)||7)+" jours",dim:document.getElementById("fDim").value.trim()||"-",color:document.getElementById("fCol").value.trim()||"-",util:document.getElementById("fUtil").value,status:document.getElementById("fStat").value};
+  if(editingSku){
+    var p=products.find(function(x){return x.sku===editingSku;});
+    for(var k in d)p[k]=d[k];
+    if(tempImg)imgOv[editingSku]=tempImg;else delete imgOv[editingSku];
+  }else{
+    var n=1;while(products.some(function(x){return x.sku==="#POT-"+String(n).padStart(3,"0");}))n++;
+    d.sku="#POT-"+String(n).padStart(3,"0");d.qty=0;
+    if(tempImg)imgOv[d.sku]=tempImg;
+    products.push(d);
+  }
+  try{localStorage.setItem(IMG_KEY,JSON.stringify(imgOv));localStorage.setItem(PRICE_KEY,JSON.stringify(priceOv));}catch(e){toast("⚠ Mémoire pleine — utilise le bouton Télécharger");}
+  render();renderAdmin();closeForm();toast("✅ Enregistré");
+}
+
+function exportHTML(){
+  var merged={};
+  for(var k in PHOTOS)merged[k]=PHOTOS[k];
+  for(var k2 in imgOv)merged[k2]=imgOv[k2];
+  var json=JSON.stringify(merged,null,1);
+  var out=SRC_HTML.replace(/var PHOTOS=\{[\s\S]*?\};/,"var PHOTOS="+json+";");
+  var blob=new Blob([out],{type:"text/html"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="index.html";a.click();
+  toast("💾 index.html téléchargé → remplace-le sur GitHub !");
+}
 var tT;function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(function(){t.classList.remove("on");},4000);}
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("fStatus").addEventListener("change",render);
