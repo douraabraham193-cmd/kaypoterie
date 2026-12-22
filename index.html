@@ -108,26 +108,24 @@ var session=JSON.parse(localStorage.getItem(SESSION_KEY)||"null");
 var priceOv=JSON.parse(localStorage.getItem(PRICE_KEY)||"{}");
 var imgOv=JSON.parse(localStorage.getItem(IMG_KEY)||"{}");
 var SHEET_URL="https://docs.google.com/spreadsheets/d/1FYixZ61FlDGtxBhB7WhNOU2UhiLU61s8M4nkQoVP0pc/export?format=csv&gid=0";
-
 var RAW="https://raw.githubusercontent.com/douraabraham193-cmd/kaypoterie/main/";
 
-/* ===== TES VRAIES PHOTOS (noms exacts uploadés sur GitHub) ===== */
-/* Si une photo est au mauvais produit, change simplement le nom ici */
+/* ===== TES VRAIS FICHIERS (noms exacts sur GitHub). Change le WA00xx si besoin. ===== */
 var IMG={
- "#POT-001":RAW+"IMG-20261221-WA0004.jpg",   /* Ti Doudoune */
- "#POT-002":RAW+"IMG-20261221-WA0005.jpg",   /* Baquets */
- "#POT-003":RAW+"IMG-20261221-WA0003.jpg",   /* Paniers Tressés */
- "#POT-004":RAW+"IMG-20261221-WA0007.jpg",   /* Applique Masque Décoratif */
- "#POT-005":RAW+"IMG-20261221-WA0008.jpg",   /* Applique Masque Visage Complet */
- "#POT-006":RAW+"IMG-20261221-WA0009.jpg",   /* Applique 1/2 Visage */
- "#POT-007":RAW+"IMG-20261221-WA0010.jpg",   /* Applique 1/2 Visage */
- "#POT-008":RAW+"IMG-20261221-WA0011.jpg",   /* Applique Fesses */
- "#POT-009":RAW+"IMG-20261221-WA0012.jpg",   /* Pot bordure dentelée */
- "#POT-011":RAW+"IMG-20261221-WA0013.jpg",   /* Pots orchidées Ti Johanne */
- "#POT-013":RAW+"IMG-20261221-WA0006.jpg"    /* Pots orchidées Ti Rose */
+ "#POT-001":RAW+"IMG-20261221-WA0004.jpg",
+ "#POT-002":RAW+"IMG-20261221-WA0005.jpg",
+ "#POT-003":RAW+"IMG-20261221-WA0015.jpg",
+ "#POT-004":RAW+"IMG-20261221-WA0007.jpg",
+ "#POT-005":RAW+"IMG-20261221-WA0008.jpg",
+ "#POT-006":RAW+"IMG-20261221-WA0009.jpg",
+ "#POT-007":RAW+"IMG-20261221-WA0010.jpg",
+ "#POT-008":RAW+"IMG-20261221-WA0011.jpg",
+ "#POT-009":RAW+"IMG-20261221-WA0012.jpg",
+ "#POT-011":RAW+"IMG-20261221-WA0013.jpg",
+ "#POT-013":RAW+"IMG-20261221-WA0006.jpg"
 };
 
-/* Photos de secours (marchent même si un fichier GitHub manque) */
+/* Secours si un fichier GitHub manque */
 var DEMO={
  planter:'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=700&q=70',
  masque:'https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?auto=format&fit=crop&w=700&q=70',
@@ -144,7 +142,7 @@ function catOf(p){var u=(p.util||"").toLowerCase();var n=(p.name||"").toLowerCas
  if(u.indexOf("panter")>-1||u.indexOf("panier")>-1||n.indexOf("panier")>-1)return"panier";
  if(u.indexOf("masque")>-1||u.indexOf("applique")>-1||n.indexOf("applique")>-1||n.indexOf("masque")>-1)return"masque";
  if(u.indexOf("sculpture")>-1||u.indexOf("buste")>-1||u.indexOf("vase")>-1||n.indexOf("buste")>-1||n.indexOf("tortue")>-1||n.indexOf("grenouille")>-1||n.indexOf("canari")>-1||n.indexOf("dame")>-1||n.indexOf("mawon")>-1)return"sculpture";
- if(u.indexOf("water")>-1||u.indexOf("service")>-1||u.indexOf("cuisine")>-1||n.indexOf("cruche")>-1||n.indexOf("carafe")>-1||n.indexOf("marasa")>-1)return"service";
+ if(u.indexOf("water")>-1||u.indexOf("service")>-1||n.indexOf("cruche")>-1||n.indexOf("carafe")>-1||n.indexOf("marasa")>-1)return"service";
  if(u.indexOf("planter")>-1||u.indexOf("jardin")>-1||n.indexOf("baquet")>-1||n.indexOf("orchidee")>-1||n.indexOf("orchidée")>-1||n.indexOf("succulent")>-1||n.indexOf("botte")>-1||n.indexOf("chapeau")>-1||n.indexOf("vasque")>-1)return"planter";
  return"decor";}
 
@@ -244,9 +242,9 @@ function loadSheets(){
       var desc=(r[iDesc]||"").trim();if(!desc)continue;
       list.push({sku:"#"+sku,name:desc,qty:parseInt(r[iQty]||"0")||0,status:(r[iStatus]||"Sur commande").trim(),dim:(r[iDim]||"").trim(),color:(r[iColor]||"").trim(),util:(r[iUtil]||"").trim(),price:parseFloat((r[iPrice]||"").replace(/[^0-9.]/g,""))||0,time:(r[iTime]||"7 jours").trim()});
     }
-    if(list.length){products=list;localStorage.setItem("kp_products",JSON.stringify(products));render();toast("✅ "+products.length+" produits depuis Sheets");}
+    if(list.length){products=list;render();toast("✅ "+products.length+" produits depuis Sheets");}
     else{render();toast("⚠ Sheets vide — produits embarqués");}
-  }).catch(function(){render();toast("⚠ Sheets non accessible — produits embarqués affichés");});
+  }).catch(function(){render();toast("⚠ Sheets non accessible — produits embarqués");});
 }
 
 function canEditPrice(){return session&&(session.type==="admin"||session.type==="editor"||session.type==="price");}
@@ -295,7 +293,7 @@ function render(){
     var bc=p.status.toLowerCase().indexOf("dispo")>-1?"dispo":"cmd";
     var parts=(p.color||"").split(/[,\/]/),dots="";
     for(var j=0;j<parts.length;j++){dots+='<span class="dot" style="background:'+hex(parts[j])+'" title="'+parts[j].trim()+'"></span>';}
-    var imgTag=main?'<img src="'+main+'" data-fb="'+fb+'" onerror="if(!this.dataset.tried&&this.dataset.fb){this.dataset.tried=1;this.src=this.dataset.fb;}else{this.style.display=\'none\'}">':'<span class="ph">📷 '+p.sku+'</span>';
+    var imgTag=main?'<img src="'+main+'" data-fb="'+fb+'" onerror="if(!this.dataset.t&&this.dataset.fb){this.dataset.t=1;this.src=this.dataset.fb;}else{this.style.display=\'none\'}">':'<span class="ph">📷 '+p.sku+'</span>';
     var photo='<div class="photo">'+imgTag+'<span class="badge '+bc+'">'+p.status+'</span>'+(canEditImg()?'<span class="addimg" onclick="addImg(\''+p.sku+'\')">📷</span>':'')+'</div>';
     var priceCell=canEditPrice()?'<span class="price" onclick="editPrice(\''+p.sku+'\',this,'+price+')"><span>$</span>'+price+'</span>':'<span class="price"><span>$</span>'+price+'</span>';
     html+='<div class="card'+(editable?' editable':'')+'">'+photo+'<div class="body"><div class="sku">SKU: '+p.sku+'</div><div class="name">'+p.name+'</div><div class="dim">'+p.dim+'</div><div class="dots">'+dots+'</div><div class="foot"><span class="meta">Qté '+p.qty+' | '+p.util+' | '+p.time+'</span>'+priceCell+'</div></div></div>';
