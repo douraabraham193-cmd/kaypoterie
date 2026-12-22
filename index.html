@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KAYPOTERI — Catalogue</title>
+<title>KAY POTERI — Catalogue</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222}
@@ -52,10 +52,11 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
 .modal .actions button{flex:1;min-width:120px;padding:11px;border:none;border-radius:4px;cursor:pointer;font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
 .modal .save{background:#b9a8c6;color:#fff}
 .modal .close{background:#eee;color:#444}
-.modal .danger{background:#c0392b;color:#fff}
 .lbl{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#888;margin:12px 0 4px;font-weight:700}
 .inp{width:100%;padding:9px 10px;border:1px solid #ddd;border-radius:4px;font-size:14px}
 .row2{display:flex;gap:10px}.row2>div{flex:1}
+.photoBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.photoBtns button{flex:1;min-width:130px;padding:11px;border:1px solid #b9a8c6;background:#f3eef6;color:#7a5a8a;border-radius:4px;cursor:pointer;font-size:11px;font-weight:700;text-transform:uppercase}
 .arow{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0f0f0}
 .arow .th{width:52px;height:52px;border:1px solid #e2ddd4;background:#efece6;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;font-size:18px}
 .arow .th img{width:100%;height:100%;object-fit:cover}
@@ -63,7 +64,7 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
 .arow .info small{color:#999;font-size:11px}
 .arow button{padding:7px 12px;border:1px solid #b9a8c6;background:#f3eef6;color:#7a5a8a;border-radius:4px;cursor:pointer;font-size:11px;font-weight:700;text-transform:uppercase}
 #photoPreview{width:100%;max-height:240px;object-fit:contain;background:#f6f3ee;border:1px dashed #d5cfc5;border-radius:4px;margin-top:10px;display:none}
-#fileInput{display:none}
+.hiddenInput{display:none}
 .tip{font-size:11px;color:#888;margin-top:10px;line-height:1.5}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#222;color:#fff;padding:12px 20px;border-radius:4px;font-size:13px;opacity:0;transition:.3s;z-index:99;max-width:90%;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -72,11 +73,11 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
 <body>
 <div class="page">
   <div class="topbar">
-    <span>Wholesale Edition — Kaypoteri</span>
+    <span>Wholesale Edition — Kay Poteri</span>
     <div class="lock" onclick="openLogin()"><span class="dot" id="lockDot"></span><span id="lockText">Verrouillé</span></div>
     <span class="tag" id="roleTag">VISITEUR</span>
   </div>
-  <div class="title-block"><h1>Kaypoteri</h1><p>Seasonal Lookbook &amp; SKU Guide</p></div>
+  <div class="title-block"><h1>Kay Poteri</h1><p>Seasonal Lookbook &amp; SKU Guide</p></div>
   <div class="toolbar">
     <input type="text" id="search" placeholder="Rechercher un produit / SKU…">
     <select id="fStatus"><option value="">Tous statuts</option><option>Sur commande</option><option>Disponible</option></select>
@@ -88,7 +89,7 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
   </div>
   <div class="count" id="count"></div>
   <div class="grid" id="grid"></div>
-  <div class="footbar"><span>Kaypoteri — Wholesale Trade Catalogue</span><span>Page 01 / Autumn–Winter<br>For Trade Inquiries</span></div>
+  <div class="footbar"><span>Kay Poteri — Wholesale Trade Catalogue</span><span>Page 01 / Autumn–Winter<br>For Trade Inquiries</span></div>
 </div>
 
 <div class="overlay" id="loginOverlay"><div class="modal" style="max-width:400px">
@@ -107,7 +108,7 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
     <button class="save" onclick="exportHTML()">💾 Télécharger le site avec mes photos</button>
     <button class="close" onclick="closeAdmin()">Fermer</button>
   </div>
-  <p class="tip">⚠ Après avoir ajouté/modifié des photos : clique <b>💾 Télécharger</b>, puis remplace le fichier <b>index.html</b> sur GitHub. Sans ça, tes photos ne sont visibles que sur TON téléphone.</p>
+  <p class="tip">⚠ Après modification : clique <b>💾 Télécharger</b>, puis remplace le fichier <b>index.html</b> sur GitHub. Sans ça, tes photos ne sont visibles que sur TON téléphone.</p>
 </div></div>
 
 <div class="overlay" id="formOverlay"><div class="modal">
@@ -126,14 +127,16 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
     <div><label class="lbl">Statut</label><select id="fStat" class="inp"><option>Sur commande</option><option>Disponible</option></select></div>
   </div>
   <label class="lbl">Photo</label>
-  <div class="actions" style="margin-top:0">
-    <button class="save" onclick="document.getElementById('fileInput').click()">📁 Choisir (Photos / Drive)</button>
-    <button class="close" onclick="clearPhoto()">✖ Retirer la photo</button>
+  <div class="photoBtns">
+    <button onclick="document.getElementById('camInput').click()">📷 Prendre une photo</button>
+    <button onclick="document.getElementById('galInput').click()">🖼️ Galerie / WhatsApp</button>
   </div>
-  <input id="fileInput" type="file" accept="image/*" onchange="handleFile(this)">
+  <input id="camInput" class="hiddenInput" type="file" accept="image/*" capture="environment" onchange="handleFile(this)">
+  <input id="galInput" class="hiddenInput" type="file" accept="image/*" onchange="handleFile(this)">
   <input id="fUrl" class="inp" placeholder="…ou collez un lien (i.ibb.co/...jpg)" style="margin-top:8px" oninput="previewUrl(this.value)">
   <img id="photoPreview">
   <div class="actions">
+    <button class="close" onclick="clearPhoto()">✖ Retirer la photo</button>
     <button class="save" onclick="saveProduct()">💾 Enregistrer</button>
     <button class="close" onclick="closeForm()">Annuler</button>
   </div>
@@ -331,14 +334,14 @@ function renderAdmin(){
 function openForm(sku){
   editingSku=sku;tempImg=null;
   document.getElementById("photoPreview").style.display="none";
-  document.getElementById("fileInput").value="";
+  document.getElementById("camInput").value="";
+  document.getElementById("galInput").value="";
   document.getElementById("fUrl").value="";
   if(sku){
     var p=products.find(function(x){return x.sku===sku;});
     document.getElementById("formTitle").textContent="Modifier "+sku;
     document.getElementById("fName").value=p.name;
-    document.getElementById("fPrice").value=(p.price===0||p.price?"":"");
-    if(p.price)document.getElementById("fPrice").value=p.price;
+    document.getElementById("fPrice").value=p.price||"";
     document.getElementById("fTime").value=parseInt(p.time)||7;
     document.getElementById("fDim").value=p.dim;
     document.getElementById("fCol").value=p.color;
@@ -360,7 +363,7 @@ function previewUrl(v){
   var pv=document.getElementById("photoPreview");pv.src=v;pv.style.display="block";
   pv.onload=function(){tempImg=v.trim();};
 }
-function clearPhoto(){tempImg="";document.getElementById("photoPreview").style.display="none";document.getElementById("fUrl").value="";document.getElementById("fileInput").value="";}
+function clearPhoto(){tempImg="";document.getElementById("photoPreview").style.display="none";document.getElementById("fUrl").value="";document.getElementById("camInput").value="";document.getElementById("galInput").value="";}
 function handleFile(inp){
   var f=inp.files[0];if(!f)return;
   var r=new FileReader();
@@ -374,6 +377,7 @@ function handleFile(inp){
       tempImg=c.toDataURL("image/jpeg",0.82);
       var pv=document.getElementById("photoPreview");pv.src=tempImg;pv.style.display="block";
       document.getElementById("fUrl").value="";
+      toast("📷 Photo prête — clique Enregistrer");
     };
     im.src=r.result;
   };
@@ -393,7 +397,7 @@ function saveProduct(){
     if(tempImg)imgOv[d.sku]=tempImg;
     products.push(d);
   }
-  try{localStorage.setItem(IMG_KEY,JSON.stringify(imgOv));localStorage.setItem(PRICE_KEY,JSON.stringify(priceOv));}catch(e){toast("⚠ Mémoire pleine — utilise le bouton Télécharger");}
+  try{localStorage.setItem(IMG_KEY,JSON.stringify(imgOv));localStorage.setItem(PRICE_KEY,JSON.stringify(priceOv));}catch(e){toast("⚠ Mémoire pleine — utilise Télécharger");}
   render();renderAdmin();closeForm();toast("✅ Enregistré");
 }
 
