@@ -28,11 +28,10 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
 @media(max-width:760px){.grid{grid-template-columns:1fr}.title-block h1{font-size:30px;letter-spacing:3px}}
 .card{background:#fff;border:1px solid #e2ddd4}
 .card .photo{height:250px;background:#e9e4da;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.card .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .card .photo .ph{color:#b9b1a6;font-size:12px;letter-spacing:2px;text-transform:uppercase;position:relative;z-index:1}
-.card .photo .badge{position:absolute;top:10px;left:10px;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:2px;z-index:2}
-.badge.dispo{background:#dfe9d8;color:#3f6b3a}
-.badge.cmd{background:#efe6cf;color:#8a6a1e}
+.card .photo .badge{position:absolute;top:10px;left:10px;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:2px;z-index:2;background:rgba(255,255,255,.85)}
+.badge.dispo{color:#3f6b3a}.badge.cmd{color:#8a6a1e}
 .card .photo .addimg{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.9);border:1px solid #d5cfc5;border-radius:3px;font-size:13px;padding:3px 7px;cursor:pointer;display:none;z-index:2}
 .card.editable .addimg{display:block}
 .card .body{padding:16px 18px}
@@ -45,7 +44,6 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
 .card .meta{font-size:11px;color:#555;text-transform:uppercase;letter-spacing:.5px}
 .card .price{font-size:22px;font-weight:700;color:#7a5a8a;cursor:default;position:relative}
 .card.editable .price{cursor:pointer}
-.card.editable .price:hover::after{content:'\270E';font-size:11px;color:#b9a8c6;position:absolute;top:-2px;right:-14px}
 .card .price input{width:78px;font-size:18px;font-weight:700;color:#7a5a8a;border:2px solid #b9a8c6;border-radius:4px;padding:3px 6px;text-align:right}
 .footbar{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-top:1px solid #d8d2c8;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#555}
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;align-items:center;justify-content:center}
@@ -109,82 +107,69 @@ var PRICE_KEY="kp_price",IMG_KEY="kp_img",SESSION_KEY="kp_session";
 var session=JSON.parse(localStorage.getItem(SESSION_KEY)||"null");
 var priceOv=JSON.parse(localStorage.getItem(PRICE_KEY)||"{}");
 var imgOv=JSON.parse(localStorage.getItem(IMG_KEY)||"{}");
+var RAW="https://raw.githubusercontent.com/douraabraham193-cmd/kaypoterie/main/";
+var SHEET_URL="https://docs.google.com/spreadsheets/d/1FYixZ61FlDGtxBhB7WhNOU2UhiLU61s8M4nkQoVP0pc/export?format=csv&gid=0";
 
-/* Photos d'exemple par categorie (remplacables via admin) */
-var DEMO={planter:'https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=700&q=70',masque:'https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?auto=format&fit=crop&w=700&q=70',decor:'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=700&q=70',sculpture:'https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=700&q=70',fontaine:'https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=700&q=70',service:'https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=700&q=70',lampe:'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=70',panier:'https://images.unsplash.com/photo-1590422749897-3d1a4f80f91e?auto=format&fit=crop&w=700&q=70'};
+var DEMO={planter:RAW+'photo-002.jpg',masque:RAW+'photo-005.jpg',decor:RAW+'photo-009.jpg',sculpture:RAW+'photo-001.jpg',fontaine:RAW+'photo-009.jpg',service:RAW+'photo-010.jpg',lampe:RAW+'photo-004.jpg',panier:RAW+'photo-003.jpg'};
 
-var products=[
-{sku:"#POT-001",name:"Ti Doudoune",qty:2,status:"Sur commande",dim:'Long: 4 1/2" / Larg: 4 1/2"',color:"Blanc",util:"Décoration",price:15,time:"7 jours"},
-{sku:"#POT-002",name:"Baquets pour plantes",qty:2,status:"Sur commande",dim:'Long: 7" / Larg: 17 1/2"',color:"Terracotta",util:"Planter",price:40,time:"7 jours"},
-{sku:"#POT-003",name:"Paniers Tressés",qty:4,status:"Sur commande",dim:'Long: 3" / Larg: 8 1/2"',color:"Terracotta, blanc",util:"Divers",price:12,time:"7 jours"},
-{sku:"#POT-004",name:"Applique Masque Décoratif",qty:1,status:"Sur commande",dim:'Long: 7" / Larg: 10"',color:"Vert",util:"Décoration",price:12,time:"8 jours"},
-{sku:"#POT-005",name:"Applique Masque Visage Complet",qty:1,status:"Sur commande",dim:'Long: 12" / Larg: 20"',color:"Blanc",util:"Planter",price:40,time:"7 jours"},
-{sku:"#POT-006",name:"Applique 1/2 Visage",qty:1,status:"Sur commande",dim:'Long: 10" / Larg: 18"',color:"Vert",util:"Planter",price:40,time:"7 jours"},
-{sku:"#POT-007",name:"Applique 1/2 Visage",qty:2,status:"Sur commande",dim:'Long: 10" / Larg: 18"',color:"Blanc",util:"Planter",price:40,time:"7 jours"},
-{sku:"#POT-008",name:"Applique Fesses",qty:2,status:"Sur commande",dim:'Long: 10" / Larg: 14"',color:"Terracotta",util:"Planter",price:40,time:"7 jours"},
-{sku:"#POT-009",name:"Pot bordure dentelée",qty:1,status:"Sur commande",dim:'Long: 6 1/2" / Larg: 11"',color:"Terracotta",util:"Planter",price:20,time:"7 jours"},
-{sku:"#POT-010",name:"Cruche",qty:2,status:"Sur commande",dim:'Long: 10 1/2" / Larg: 7 1/2"',color:"Terracotta",util:"Water Container",price:10,time:"7 jours"},
-{sku:"#POT-011",name:"Pots orchidées Ti Johanne Troués",qty:4,status:"Sur commande",dim:'Long: 8" / Larg: 10 1/2"',color:"Terracotta",util:"Planter",price:12,time:"7 jours"},
-{sku:"#POT-012",name:"Pots orchidées Ti Johanne Motifs",qty:3,status:"Sur commande",dim:'Long: 8" / Larg: 10 1/2"',color:"Terracotta",util:"Planter",price:12,time:"7 jours"},
-{sku:"#POT-013",name:"Pots orchidées Ti Rose",qty:3,status:"Sur commande",dim:'Long: 7" / Larg: 4"',color:"Terracotta",util:"Planter",price:12,time:"7 jours"},
-{sku:"#POT-014",name:"Lampe Murale",qty:1,status:"Sur commande",dim:'Long: 12 1/2" / Larg: 9"',color:"Terracotta",util:"Abat Jour",price:50,time:"7 jours"},
-{sku:"#POT-015",name:"Pot Long Décoratif",qty:1,status:"Sur commande",dim:'Long: 24" / Larg: 16"',color:"Blanc",util:"Pot Décoratif",price:60,time:"10 jours"},
-{sku:"#POT-016",name:"Applique Jeans",qty:1,status:"Sur commande",dim:'Long: 10" / Larg: 14"',color:"Denim",util:"Planter",price:50,time:"10 jours"},
-{sku:"#POT-017",name:"Cruche Moyen",qty:1,status:"Sur commande",dim:'Long: 12 1/2" / Larg: 8 1/2"',color:"Terracotta",util:"Water Container",price:15,time:"7 jours"},
-{sku:"#POT-018",name:"Applique 1/2 Visage Feuilles Raisins",qty:1,status:"Sur commande",dim:'Long: 10" / Larg: 18"',color:"Terracotta",util:"Planter",price:40,time:"7 jours"},
-{sku:"#POT-019",name:"Vasque",qty:11,status:"Sur commande",dim:'Long: 5" / Larg: 9"',color:"Terracotta",util:"Divers",price:8,time:"7 jours"},
-{sku:"#POT-020",name:"Dame",qty:1,status:"Sur commande",dim:'Long: 11" / Larg: 18"',color:"Blue",util:"Decor",price:40,time:"10 jours"},
-{sku:"#POT-021",name:"Pot Travaillé",qty:1,status:"Sur commande",dim:'Long: 23" / Larg: 6"',color:"Multi Couleur",util:"Decor",price:60,time:"7 jours"},
-{sku:"#POT-022",name:"Masque",qty:2,status:"Sur commande",dim:'Long: 12" / Larg: 18"',color:"Vert / Or",util:"Decor",price:25,time:"7 jours"},
-{sku:"#POT-023",name:"Ti Doudoune",qty:7,status:"Sur commande",dim:'Long: 5" / Larg: 4"',color:"Bronze / Green",util:"Decor",price:15,time:"7 jours"},
-{sku:"#POT-024",name:"Lampe Murale",qty:2,status:"Sur commande",dim:'Long: 5" / Larg: 4"',color:"Crême",util:"Abat jour",price:50,time:"12 jours"},
-{sku:"#POT-025",name:"Chapeau Chinois",qty:0,status:"Sur commande",dim:'Long: 14" / Larg: 15" / Stand 28"',color:"Terracotta",util:"Planter",price:70,time:"15 jours"},
-{sku:"#POT-026",name:"Buste",qty:0,status:"Sur commande",dim:'Long: 8" / Larg: 5"',color:"Terracotta",util:"Déco / Vase",price:20,time:"7 jours"},
-{sku:"#POT-027",name:"Canari Couché",qty:0,status:"Sur commande",dim:'Long: 12" / Larg: 8"',color:"Terracotta",util:"Déco / Planter",price:50,time:"15 jours"},
-{sku:"#POT-028",name:"Pots Orchidées Ti Rose Vernis",qty:0,status:"Sur commande",dim:'Long: 7" / Larg: 4"',color:"Terracotta Vernis",util:"Planter",price:12,time:"7 jours"},
-{sku:"#POT-029",name:"Baquets Feuilles Raisins",qty:0,status:"Sur commande",dim:'Long: 7" / Larg: 17 1/2"',color:"Terracotta",util:"Planter",price:40,time:"7 jours"},
-{sku:"#POT-030",name:"Fontaine Lion: Tête et Cuvette",qty:0,status:"Sur commande",dim:'Long: 10" / Larg: 8"',color:"Terracotta",util:"Décor",price:220,time:"22 jours"},
-{sku:"#POT-031",name:"Nèg Mawon",qty:0,status:"Sur commande",dim:'Long: 8" / Larg: 6"',color:"Dark Bronze",util:"Sculpture / Decor",price:15,time:"7 jours"},
-{sku:"#POT-032",name:"Bain d'oiseau",qty:0,status:"Sur commande",dim:'Long: 26" / Larg: 22"',color:"Terracotta",util:"Décor",price:90,time:"15 jours"},
-{sku:"#POT-033",name:"Tortue",qty:0,status:"Sur commande",dim:'Long: 10" / Larg: 10"',color:"Terracotta",util:"Planter",price:50,time:"15 jours"},
-{sku:"#POT-034",name:"Canari",qty:0,status:"Sur commande",dim:'Long: 19" / Larg: 9"',color:"Terracotta",util:"Water Container",price:70,time:"7 jours"},
-{sku:"#POT-035",name:"Ti Doudoune",qty:0,status:"Sur commande",dim:'Long: 5" / Larg: 5"',color:"Vert / Bronze",util:"Décor",price:20,time:"7 jours"},
-{sku:"#POT-036",name:"Vasque",qty:0,status:"Sur commande",dim:'Haut: 10" / Larg: 20"',color:"Terracotta",util:"Planter / Décor",price:60,time:"15 jours"},
-{sku:"#POT-037",name:"Botte",qty:0,status:"Sur commande",dim:'Long: 8" / Larg: 14"',color:"Terracotta",util:"Planter",price:40,time:"15 jours"},
-{sku:"#POT-038",name:"Fontaine Femme Cruche",qty:0,status:"Sur commande",dim:'Long: 20" / Larg: 10"',color:"Bronze",util:"Fontaine",price:200,time:"22 jours"},
-{sku:"#POT-039",name:"Tortue",qty:0,status:"Sur commande",dim:'Long: 7" / Larg: 10"',color:"Bronze / Vert",util:"Planter",price:25,time:"10 jours"},
-{sku:"#POT-040",name:"Bougeoir Kolibri",qty:0,status:"Sur commande",dim:'Long: 7" / Larg: 11"',color:"Terracotta",util:"Lampe",price:15,time:"7 jours"},
-{sku:"#POT-041",name:"Carafe avec Fleur",qty:0,status:"Sur commande",dim:'Long: 8" / Larg: 5"',color:"Terracotta",util:"Pot de Service",price:25,time:"7 jours"},
-{sku:"#POT-042",name:"Paniers",qty:0,status:"Sur commande",dim:'Long: 7" / Larg: 11"',color:"Variété",util:"Planter / Décor",price:20,time:"15 jours"},
-{sku:"#POT-043",name:"Bann Rara",qty:1,status:"Sur commande",dim:'Long: 10" / Larg: 20"',color:"Variété",util:"Décor",price:0,time:"40 jours"},
-{sku:"#POT-044",name:"Masque Coloré",qty:0,status:"Sur commande",dim:'Long: 7" / Larg: 5"',color:"Vert",util:"Décor",price:15,time:"7 jours"},
-{sku:"#POT-045",name:"Ti bòl Marasa 1 place",qty:1,status:"Disponible",dim:'Long: 5 1/2" / Larg: 4 1/2"',color:"Terracotta",util:"Service / Decor",price:5,time:"7 jours"},
-{sku:"#POT-046",name:"Grenouille",qty:0,status:"Sur commande",dim:'Long: 14" / Larg: 10"',color:"Terracotta",util:"Planter",price:70,time:"25 jours"},
-{sku:"#POT-047",name:"Ti Doudoune",qty:0,status:"Sur commande",dim:'Long: 8" / Larg: 7"',color:"Rose / Blanc",util:"Sculpture / Décor",price:25,time:"7 jours"},
-{sku:"#POT-048",name:"Pots pour succulents",qty:0,status:"Sur commande",dim:'Long: 7" / Larg: 6"',color:"Terracotta",util:"Planter",price:7,time:"7 jours"},
-{sku:"#POT-049",name:"Pots pour succulents",qty:0,status:"Sur commande",dim:'Long: 8" / Larg: 7"',color:"Terracotta",util:"Planter",price:8,time:"7 jours"},
-{sku:"#POT-050",name:"Pots pour succulents",qty:0,status:"Sur commande",dim:'Long: 9" / Larg: 8"',color:"Terracotta",util:"Planter",price:9,time:"7 jours"},
-{sku:"#POT-051",name:"Chapeau Chinois à accrocher",qty:0,status:"Sur commande",dim:'Long: 5" / Larg: 10"',color:"Terracotta / Blanc",util:"Planter",price:30,time:"7 jours"},
-{sku:"#POT-052",name:"Vasque Vernis",qty:0,status:"Sur commande",dim:'Long: 9" / Larg: 18"',color:"Vernis / Blanc / Bleu / Terracotta",util:"Décor / Planter",price:60,time:"10 jours"},
-{sku:"#POT-053",name:"Canari",qty:0,status:"Sur commande",dim:'Long: 16" / Larg: 7"',color:"Terracotta",util:"Water Container",price:50,time:"7 jours"},
-{sku:"#POT-054",name:"Boule Décorative",qty:1,status:"Sur commande",dim:'Long: 7 1/2" / 8 1/2"',color:"Blanchâtre",util:"Décor Jardin",price:15,time:"8 jours"},
-{sku:"#POT-055",name:"Boule Décorative Multi Trous",qty:1,status:"Sur commande",dim:'Long: 7 1/2" / 8 1/2"',color:"Blanchâtre",util:"Décor Jardin",price:15,time:"8 jours"},
-{sku:"#POT-056",name:"Boule Décorative Spirale",qty:1,status:"Sur commande",dim:'Long: 7 1/2" / 8 1/2"',color:"Vert",util:"Décor Jardin",price:15,time:"8 jours"},
-{sku:"#POT-057",name:"Boule Décorative Multi Trous",qty:1,status:"Sur commande",dim:'Long: 7 1/2" / 8 1/2"',color:"Vert",util:"Décor Jardin",price:15,time:"8 jours"},
-{sku:"#POT-058",name:"Boule Décor Couronne",qty:1,status:"Sur commande",dim:'Long: 7 1/2" / 8 1/2"',color:"Vert",util:"Décor Jardin",price:15,time:"8 jours"},
-{sku:"#POT-059",name:"Boule Décor Multi Boules",qty:1,status:"Sur commande",dim:'Long: 7 1/2" / 8 1/2"',color:"Vert",util:"Décor Jardin",price:15,time:"8 jours"},
-{sku:"#POT-060",name:"Cendrier",qty:1,status:"Sur commande",dim:'Long: 2" / Larg: 11"',color:"Vert",util:"Décor",price:15,time:"7 jours"},
-{sku:"#POT-061",name:"Assiette Décorative",qty:1,status:"Sur commande",dim:'Long: 7" / Larg: 7"',color:"Multi",util:"Décor à Accrocher",price:15,time:"10 jours"},
-{sku:"#POT-062",name:"Masque Décoratif",qty:1,status:"Sur commande",dim:'Long: 7" / Larg: 10"',color:"Blanchâtre",util:"Décor à Accrocher",price:12,time:"8 jours"},
-{sku:"#POT-063",name:"Bòl Marasa 2 places",qty:1,status:"Sur commande",dim:'Long: 5 1/2" / Larg: 8 1/2"',color:"Terracotta",util:"Service / Décor",price:10,time:"7 jours"},
-{sku:"#POT-064",name:"Bòl Marasa 3 places",qty:1,status:"Sur commande",dim:'Long: 5 1/2" / Larg: 8 1/2"',color:"Terracotta",util:"Service / Décor",price:20,time:"7 jours"},
-{sku:"#POT-065",name:"Buste avec Épaules",qty:0,status:"Sur commande",dim:'Long: 7" / Larg: 6 1/2"',color:"Terracotta",util:"Décor / Vase",price:20,time:"7 jours"}
-];
+function catOf(p){var u=(p.util||"").toLowerCase();var n=(p.name||"").toLowerCase();
+ if(u.indexOf("fontaine")>-1)return"fontaine";
+ if(u.indexOf("abat")>-1||u.indexOf("lampe")>-1||n.indexOf("bougeoir")>-1)return"lampe";
+ if(u.indexOf("panter")>-1||u.indexOf("panier")>-1||n.indexOf("panier")>-1)return"panier";
+ if(u.indexOf("masque")>-1||u.indexOf("applique")>-1||n.indexOf("applique")>-1||n.indexOf("masque")>-1)return"masque";
+ if(u.indexOf("sculpture")>-1||u.indexOf("buste")>-1||u.indexOf("vase")>-1||n.indexOf("buste")>-1||n.indexOf("tortue")>-1||n.indexOf("grenouille")>-1||n.indexOf("canari")>-1||n.indexOf("dame")>-1||n.indexOf("mawon")>-1)return"sculpture";
+ if(u.indexOf("water")>-1||u.indexOf("service")>-1||u.indexOf("cuisine")>-1||n.indexOf("cruche")>-1||n.indexOf("carafe")>-1||n.indexOf("marasa")>-1)return"service";
+ if(u.indexOf("planter")>-1||u.indexOf("jardin")>-1||n.indexOf("baquet")>-1||n.indexOf("orchidee")>-1||n.indexOf("orchidée")>-1||n.indexOf("succulent")>-1||n.indexOf("botte")>-1||n.indexOf("chapeau")>-1||n.indexOf("vasque")>-1)return"planter";
+ return"decor";}
+
+var products=[];
+
+function parseCSV(t){var rows=[],row=[],f="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}else{if(c==='"')q=true;else if(c===','){row.push(f);f="";}else if(c==='\n'){row.push(f);rows.push(row);row=[];f="";}else if(c!=='\r')f+=c;}}if(f!==""||row.length){row.push(f);rows.push(row);}return rows;}
+
+function loadSheets(){
+  toast("Connexion au Google Sheets…");
+  fetch(SHEET_URL).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(csv){
+    if(csv.trim().charAt(0)==="<")throw 0;
+    var rows=parseCSV(csv);if(rows.length<2)throw 0;
+    var H=rows[0].map(function(h){return h.trim().toLowerCase();});
+    var iSku=H.findIndex(function(h){return h.indexOf("item #")>-1||h.indexOf("item#")>-1;});
+    var iDesc=H.findIndex(function(h){return h.indexOf("description")>-1;});
+    var iStatus=H.findIndex(function(h){return h.indexOf("statut")>-1;});
+    var iDim=H.findIndex(function(h){return h.indexOf("dimension")>-1;});
+    var iColor=H.findIndex(function(h){return h.indexOf("couleur")>-1;});
+    var iUtil=H.findIndex(function(h){return h.indexOf("utilit")>-1;});
+    var iPrice=H.findIndex(function(h){return h.indexOf("prix unit")>-1;});
+    var iTime=H.findIndex(function(h){return h.indexOf("temps")>-1;});
+    var iQty=H.findIndex(function(h){return h.indexOf("quantit")>-1;});
+    
+    products=[];
+    rows.slice(1).forEach(function(r){
+      var sku=(r[iSku]||"").replace(/[#\s]/g,"");
+      if(!sku)return;
+      var desc=(r[iDesc]||"").trim();
+      if(!desc)return;
+      var status=(r[iStatus]||"Sur commande").trim();
+      var dim=(r[iDim]||"").trim();
+      var color=(r[iColor]||"").trim();
+      var util=(r[iUtil]||"").trim();
+      var price=parseFloat((r[iPrice]||"").replace(/[^0-9.]/g,""))||0;
+      var time=(r[iTime]||"7 jours").trim();
+      var qty=parseInt(r[iQty]||"0")||0;
+      products.push({sku:"#"+sku,name:desc,qty:qty,status:status,dim:dim,color:color,util:util,price:price,time:time});
+    });
+    
+    localStorage.setItem("kp_products",JSON.stringify(products));
+    render();
+    toast("✅ "+products.length+" produits chargés depuis Sheets");
+  }).catch(function(){
+    var saved=localStorage.getItem("kp_products");
+    if(saved){products=JSON.parse(saved);render();toast("⚠ Sheets non accessible — données sauvegardées affichées");}
+    else{toast("⚠ Sheets non accessible — publiez la feuille (Fichier → Partager → Publier sur le Web → CSV)");}
+  });
+}
 
 function canEditPrice(){return session&&(session.type==="admin"||session.type==="editor"||session.type==="price");}
 function canEditImg(){return session&&(session.type==="admin"||session.type==="editor"||session.type==="photo");}
-function isAdmin(){return session&&session.type==="admin";}
-
 function updateLockUI(){
   var dot=document.getElementById("lockDot"),txt=document.getElementById("lockText"),tag=document.getElementById("roleTag"),pb=document.getElementById("priceBtn");
   if(session){dot.classList.add("on");txt.textContent="Connecté : "+session.name;tag.textContent=session.type.toUpperCase();pb.style.display=canEditPrice()?"inline-block":"none";}
@@ -223,11 +208,11 @@ function render(){
   for(var i=0;i<shown.length;i++){
     var p=shown[i];
     var price=(priceOv[p.sku]!==undefined)?priceOv[p.sku]:p.price;
-    var img=imgOv[p.sku]||DEMO[p.cat]||"";
+    var img=imgOv[p.sku]||DEMO[catOf(p)]||"";
     var bc=p.status.toLowerCase().indexOf("dispo")>-1?"dispo":"cmd";
     var parts=(p.color||"").split(/[,\/]/),dots="";
     for(var j=0;j<parts.length;j++){dots+='<span class="dot" style="background:'+hex(parts[j])+'" title="'+parts[j].trim()+'"></span>';}
-    var photo='<div class="photo">'+(img?'<img src="'+img+'" onerror="this.style.display=\'none\'">':'')+'<span class="ph">📷 '+p.sku+'</span><span class="badge '+bc+'">'+p.status+'</span>'+(canEditImg()?'<span class="addimg" onclick="addImg(\''+p.sku+'\')">📷</span>':'')+'</div>';
+    var photo='<div class="photo">'+(img?'<img src="'+img+'" onerror="this.style.display=\'none\'">':'<span class="ph">📷 '+p.sku+'</span>')+'<span class="badge '+bc+'">'+p.status+'</span>'+(canEditImg()?'<span class="addimg" onclick="addImg(\''+p.sku+'\')">📷</span>':'')+'</div>';
     var priceCell=canEditPrice()?'<span class="price" onclick="editPrice(\''+p.sku+'\',this,'+price+')"><span>$</span>'+price+'</span>':'<span class="price"><span>$</span>'+price+'</span>';
     html+='<div class="card'+(editable?' editable':'')+'">'+photo+'<div class="body"><div class="sku">SKU: '+p.sku+'</div><div class="name">'+p.name+'</div><div class="dim">'+p.dim+'</div><div class="dots">'+dots+'</div><div class="foot"><span class="meta">Qté '+p.qty+' | '+p.util+' | '+p.time+'</span>'+priceCell+'</div></div></div>';
   }
@@ -243,7 +228,7 @@ function editPrice(sku,el,cur){
 }
 function addImg(sku){
   if(!canEditImg())return;
-  var url=prompt("Collez l'URL de la photo pour "+sku+" (Google Drive, Imgur…) :",imgOv[sku]||"");
+  var url=prompt("URL de la photo pour "+sku+" :",imgOv[sku]||"");
   if(url===null)return;
   url=url.trim();
   var m=url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);if(m)url="https://lh3.googleusercontent.com/d/"+m[1];
@@ -259,29 +244,11 @@ function openAdmin(){
 }
 function closeAdmin(){document.getElementById("adminOverlay").classList.remove("on");}
 function saveAdmin(){var inputs=document.querySelectorAll("#adminRows input");for(var i=0;i<inputs.length;i++){priceOv[inputs[i].getAttribute("data-sku")]=parseFloat(inputs[i].value)||0;}localStorage.setItem(PRICE_KEY,JSON.stringify(priceOv));closeAdmin();render();toast("✅ Prix sauvegardés");}
-
-function parseCSV(t){var rows=[],row=[],f="",q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}else{if(c==='"')q=true;else if(c===','){row.push(f);f="";}else if(c==='\n'){row.push(f);rows.push(row);row=[];f="";}else if(c!=='\r')f+=c;}}if(f!==""||row.length){row.push(f);rows.push(row);}return rows;}
-var SHEET_URL="https://docs.google.com/spreadsheets/d/1FYixZ61FlDGtxBhB7WhNOU2UhiLU61s8M4nkQoVP0pc/export?format=csv&gid=0";
-function loadSheets(){
-  toast("Connexion au Google Sheets…");
-  fetch(SHEET_URL).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(csv){
-    if(csv.trim().charAt(0)==="<")throw 0;
-    var rows=parseCSV(csv);if(rows.length<2)throw 0;
-    var H=rows[0].map(function(h){return h.trim().toLowerCase();});
-    var iSku=H.findIndex(function(h){return h.indexOf("item #")>-1||h.indexOf("item#")>-1;});
-    var iPr=H.findIndex(function(h){return h.indexOf("prix unit")>-1;});
-    var map={};products.forEach(function(p){map[p.sku.replace("#","")]=p;});
-    var n=0;
-    rows.slice(1).forEach(function(r){var sku=(r[iSku]||"").replace(/[#\s]/g,"");if(!sku||!map[sku])return;var pr=parseFloat((r[iPr]||"").replace(/[^0-9.]/g,""));if(!isNaN(pr)){priceOv["#"+sku]=pr;n++;}});
-    localStorage.setItem(PRICE_KEY,JSON.stringify(priceOv));render();toast("✅ "+n+" prix synchronisés");
-  }).catch(function(){toast("⚠ Sheets non accessible — publiez la feuille (Fichier → Partager → Publier sur le Web → CSV)");});
-}
 var tT;function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(function(){t.classList.remove("on");},2600);}
-
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("fStatus").addEventListener("change",render);
 document.getElementById("fColor").addEventListener("change",render);
-updateLockUI();render();
+updateLockUI();loadSheets();
 </script>
 </body>
 </html>
