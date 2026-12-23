@@ -103,7 +103,6 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
   <div class="grid" id="grid"></div>
   <div class="footbar"><span>Kay Poterie - Wholesale Trade Catalogue</span><span>Page 01 / Autumn-Winter<br>For Trade Inquiries</span></div>
 </div>
-
 <div class="overlay" id="loginOverlay"><div class="modal" style="max-width:400px">
   <h2>Accès restreint</h2>
   <p style="font-size:13px;color:#666;margin-bottom:12px">Code pour modifier prix, tailles et photos.</p>
@@ -111,16 +110,14 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
   <div class="actions"><button class="save" onclick="doLogin()">Se connecter</button><button class="close" onclick="closeLogin()">Annuler</button></div>
   <p class="tip" id="loginMsg"></p>
 </div></div>
-
 <div class="overlay" id="adminOverlay"><div class="modal">
   <h2>Gérer les produits</h2>
   <button class="save" style="width:100%;padding:12px;border:none;border-radius:4px;cursor:pointer;font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700;background:#b9a8c6;color:#fff" onclick="openForm(null)">+ Ajouter un produit</button>
   <div id="adminList" style="margin-top:12px;max-height:300px;overflow:auto"></div>
-  <button class="bigBtn" onclick="exportHTML()">Télécharger pour Tiiny / GitHub</button>
+  <button class="bigBtn" onclick="exportHTML()">Télécharger pour GitHub</button>
   <div class="actions"><button class="close" onclick="closeAdmin()">Fermer</button></div>
-  <p class="tip">Après chaque modif : bouton vert ci-dessus, puis Update sur Tiiny (ou Upload GitHub). Le lien montre la nouvelle version.</p>
+  <p class="tip">Après chaque modif : bouton vert ci-dessus, puis Upload sur GitHub. Le lien montre la nouvelle version.</p>
 </div></div>
-
 <div class="overlay" id="formOverlay"><div class="modal">
   <h2 id="formTitle">Modifier</h2>
   <label class="lbl">Nom du produit</label><input id="fName" class="inp">
@@ -150,14 +147,12 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
     <button class="close" onclick="closeForm()">Annuler</button>
   </div>
 </div></div>
-
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
   <button class="lb-close" onclick="closeLightbox()">X</button>
   <img id="lightboxImg" onclick="event.stopPropagation()">
   <div class="lb-cap" id="lightboxCap"></div>
 </div>
 <div class="toast" id="toast"></div>
-
 <script>
 var ADMIN="admin123";
 var PRICE_KEY="kp_price",IMG_KEY="kp_img",SESSION_KEY="kp_session";
@@ -177,7 +172,7 @@ var PHOTOS={
  "#POT-011":"https://i.ibb.co/rfKZng19/IMG-20261221-WA0013.jpg",
  "#POT-013":"https://i.ibb.co/ZzQ7R7X6/IMG-20261221-WA0006.jpg"
 };
-var DEMO={planter:'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=700&q=70',masque:'https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?auto=format&fit=crop&w=700&q=70',decor:'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=700&q=70',sculpture:'https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=700&q=70',fontaine:'https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=700&q=70',service:'https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=700&q=70',lampe:'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=70',panier:'https://images.unsplash.com/photo-1590422749897-3d1a4f80f91e?auto=format&fit=crop&w=700&q=70'};
+var DEMO={};
 function catOf(p){var u=(p.util||"").toLowerCase();var n=(p.name||"").toLowerCase();
  if(u.indexOf("fontaine")>-1)return"fontaine";
  if(u.indexOf("abat")>-1||u.indexOf("lampe")>-1||n.indexOf("bougeoir")>-1)return"lampe";
@@ -358,10 +353,10 @@ function clearPhoto(){tempImg="";document.getElementById("photoPreview").style.d
 function handleFile(inp){
   var f=inp.files[0];if(!f)return;var r=new FileReader();
   r.onload=function(){var im=new Image();im.onload=function(){
-    var max=1400,sc=Math.min(1,max/Math.max(im.width,im.height));var c=document.createElement("canvas");
+    var max=400,sc=Math.min(1,max/Math.max(im.width,im.height));var c=document.createElement("canvas");
     c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-    tempImg=c.toDataURL("image/jpeg",0.95);var pv=document.getElementById("photoPreview");pv.src=tempImg;pv.style.display="block";document.getElementById("fUrl").value="";
-    document.getElementById("linkMsg").textContent="Photo chargée. Pour les clients: utilise le LIEN i.ibb.co.";document.getElementById("linkMsg").style.color="#8a6a1e";
+    tempImg=c.toDataURL("image/jpeg",0.5);var pv=document.getElementById("photoPreview");pv.src=tempImg;pv.style.display="block";document.getElementById("fUrl").value="";
+    document.getElementById("linkMsg").textContent="Photo chargée (petite, ça passera sur GitHub).";document.getElementById("linkMsg").style.color="#27ae60";
   };im.src=r.result;};r.readAsDataURL(f);
 }
 function saveProduct(){
@@ -369,7 +364,7 @@ function saveProduct(){
   var d={name:nm,price:parseFloat(document.getElementById("fPrice").value)||0,time:(parseInt(document.getElementById("fTime").value)||7)+" jours",dim:document.getElementById("fDim").value.trim()||"-",color:document.getElementById("fCol").value.trim()||"-",util:document.getElementById("fUtil").value,status:document.getElementById("fStat").value};
   if(editingSku){var p=products.find(function(x){return x.sku===editingSku;});for(var k in d)p[k]=d[k];if(tempImg)imgOv[editingSku]=tempImg;else delete imgOv[editingSku];}
   else{var n=1;while(products.some(function(x){return x.sku==="#POT-"+String(n).padStart(3,"0");}))n++;d.sku="#POT-"+String(n).padStart(3,"0");d.qty=0;if(tempImg)imgOv[d.sku]=tempImg;products.push(d);}
-  try{localStorage.setItem(IMG_KEY,JSON.stringify(imgOv));localStorage.setItem(PRICE_KEY,JSON.stringify(priceOv));}catch(e){toast("Mémoire pleine - utilise lien ImgBB");}
+  try{localStorage.setItem(IMG_KEY,JSON.stringify(imgOv));localStorage.setItem(PRICE_KEY,JSON.stringify(priceOv));}catch(e){toast("Mémoire pleine - retire des photos");}
   render();renderAdmin();closeForm();toast("Enregistré - clique Télécharger");
 }
 function asciiSafe(s){var out="",cp;for(var i=0;i<s.length;i++){cp=s.codePointAt(i);if(cp>127){out+="&#"+cp+";";if(cp>0xFFFF)i++;}else out+=s.charAt(i);}return out;}
@@ -379,7 +374,7 @@ function exportHTML(){
   var out=("<!DOCTYPE html>\n"+document.documentElement.outerHTML).replace(/var PHOTOS=\{[\s\S]*?\};/,"var PHOTOS="+json+";");
   out=asciiSafe(out);
   var blob=new Blob([out],{type:"text/html;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="index.html";a.click();
-  toast("Fichier téléchargé - Upload sur GitHub (lien permanent)");
+  toast("Fichier téléchargé - Upload sur GitHub");
 }
 var tT;function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(function(){t.classList.remove("on");},5000);}
 document.getElementById("search").addEventListener("input",render);
