@@ -291,8 +291,8 @@ tempImg=c.toDataURL("image/jpeg",0.5);var pv=document.getElementById("photoPrevi
 function saveProduct(){
 var nm=document.getElementById("fName").value.trim();if(!nm){toast("Nom requis !");return;}
 var d={name:nm,price:parseFloat(document.getElementById("fPrice").value)||0,time:(parseInt(document.getElementById("fTime").value)||7)+" jours",dim:document.getElementById("fDim").value.trim()||"-",color:document.getElementById("fCol").value.trim()||"-",util:document.getElementById("fUtil").value,status:document.getElementById("fStat").value};
-if(editingSku){var p=products.find(function(x){return x.sku===editingSku;});for(var k in d)p[k]=d[k];if(tempImg)p.img=tempImg;}
-else{var n=1;while(products.some(function(x){return x.sku==="#POT-"+String(n).padStart(3,"0");}))n++;d.sku="#POT-"+String(n).padStart(3,"0");d.qty=0;d.img=tempImg||"";products.push(d);}
+if(editingSku){var p=products.find(function(x){return x.sku===editingSku;});for(var k in d)p[k]=d[k];if(tempImg){p.img=tempImg;imgOv[editingSku]=tempImg;}}
+else{var n=1;while(products.some(function(x){return x.sku==="#POT-"+String(n).padStart(3,"0");}))n++;d.sku="#POT-"+String(n).padStart(3,"0");d.qty=0;d.img=tempImg||"";if(tempImg)imgOv[d.sku]=tempImg;products.push(d);}
 try{localStorage.setItem(IMG_KEY,JSON.stringify(imgOv));localStorage.setItem(PRICE_KEY,JSON.stringify(priceOv));}catch(e){toast("Memoire pleine");}
 render();renderAdmin();closeForm();toast("Enregistre - clique TELECHARGER");
 }
