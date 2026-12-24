@@ -9,13 +9,6 @@
 body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222}
 .page{max-width:1100px;margin:0 auto;background:#f7f5f1;border:1px solid #d8d2c8;min-height:100vh}
 .topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-bottom:1px solid #d8d2c8;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;gap:10px;flex-wrap:wrap}
-.status{padding:5px 14px;border-radius:20px;font-weight:700;font-size:11px;letter-spacing:1px;cursor:pointer;display:flex;align-items:center;gap:6px}
-.status.vis{background:#fdecea;color:#c0392b;border:1px solid #c0392b}
-.status.adm{background:#e8f6ec;color:#1e7e34;border:1px solid #1e7e34}
-.status .d{width:9px;height:9px;border-radius:50%}
-.status.vis .d{background:#c0392b}
-.status.adm .d{background:#27ae60}
-.tag{background:#b9a8c6;color:#fff;padding:4px 10px;border-radius:2px}
 .title-block{padding:34px 18px 26px;text-align:center;border-bottom:3px solid #b9a8c6}
 .title-block h1{font-size:46px;font-weight:400;letter-spacing:6px;text-transform:uppercase}
 .title-block p{font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#555;margin-top:8px}
@@ -23,8 +16,6 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
 .toolbar input,.toolbar select{padding:7px 10px;border:1px solid #d5cfc5;border-radius:3px;font-size:12px;background:#fff}
 .toolbar input[type=text]{width:200px}
 .toolbar button{padding:7px 14px;border:1px solid #222;background:#222;color:#fff;border-radius:3px;cursor:pointer;font-size:11px;letter-spacing:1px;text-transform:uppercase}
-.toolbar button.alt{background:#b9a8c6;border-color:#b9a8c6}
-.toolbar button.reset{background:#eee;color:#444;border-color:#ddd}
 .count{font-size:11px;color:#888;letter-spacing:1px;text-transform:uppercase;padding:8px 18px 0}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;padding:22px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.title-block h1{font-size:30px;letter-spacing:3px}}
@@ -34,329 +25,167 @@ body{font-family:'Helvetica Neue',Arial,sans-serif;background:#efece6;color:#222
 .card .photo .ph{color:#b9b1a6;font-size:12px;letter-spacing:2px;text-transform:uppercase;position:relative;z-index:1}
 .card .photo .badge{position:absolute;top:10px;left:10px;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:2px;z-index:2;background:rgba(255,255,255,.9)}
 .badge.dispo{color:#3f6b3a}.badge.cmd{color:#8a6a1e}
-.card .photo .addimg{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.95);border:1px solid #d5cfc5;border-radius:3px;font-size:11px;padding:5px 8px;cursor:pointer;display:none;z-index:2;text-transform:uppercase}
-.card.editable .addimg{display:block}
 .card .body{padding:16px 18px}
 .card .sku{font-size:11px;color:#888;letter-spacing:.5px;margin-bottom:4px}
 .card .name{font-size:18px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
 .card .dim{font-size:12px;color:#777;margin-bottom:12px}
-.card .dots{display:flex;gap:6px;margin-bottom:14px}
-.card .dot{width:16px;height:16px;border-radius:50%;border:1px solid #d5cfc5}
 .card .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;padding-top:12px}
 .card .meta{font-size:11px;color:#555;text-transform:uppercase;letter-spacing:.5px}
 .card .price{font-size:22px;font-weight:700;color:#7a5a8a}
 .footbar{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-top:1px solid #d8d2c8;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#555}
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;align-items:center;justify-content:center;padding:14px}
-.overlay.on{display:flex}
-.modal{background:#fff;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:24px;border-radius:6px}
-.modal h2{font-size:16px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
-.modal .actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
-.modal .actions button{flex:1;min-width:120px;padding:13px;border:none;border-radius:4px;cursor:pointer;font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
-.modal .save{background:#b9a8c6;color:#fff}
-.modal .close{background:#eee;color:#444}
-.lbl{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#888;margin:12px 0 4px;font-weight:700}
-.inp{width:100%;padding:11px 10px;border:1px solid #ddd;border-radius:4px;font-size:15px}
-.row2{display:flex;gap:10px}.row2>div{flex:1}
-.linkBox{background:#f6f3ee;border:2px solid #b9a8c6;border-radius:6px;padding:14px;margin-top:14px}
-.linkBox h3{font-size:13px;color:#7a5a8a;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
-.linkBox .hint{font-size:11px;color:#888;margin-bottom:8px;line-height:1.4}
-.linkRow{display:flex;gap:8px}.linkRow input{flex:1}
-.linkRow button{padding:0 16px;border:none;border-radius:4px;background:#222;color:#fff;cursor:pointer;font-size:12px;font-weight:700;text-transform:uppercase}
-#linkMsg{font-size:12px;margin-top:8px;font-weight:700;min-height:18px}
-.galBox{margin-top:12px}
-.galBox button{width:100%;padding:11px;border:1px dashed #b9a8c6;background:#fbfaf7;color:#7a5a8a;border-radius:4px;cursor:pointer;font-size:11px;font-weight:700;text-transform:uppercase}
-#photoPreview{width:100%;max-height:260px;object-fit:contain;background:#efece6;border:1px dashed #d5cfc5;border-radius:4px;margin-top:10px;display:none}
-.hiddenInput{display:none}
-.tip{font-size:11px;color:#888;margin-top:10px;line-height:1.5}
-.bigBtn{width:100%;padding:16px;border:none;border-radius:6px;cursor:pointer;font-size:13px;text-transform:uppercase;letter-spacing:1px;font-weight:700;background:#27ae60;color:#fff;margin-top:14px}
-.arow{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0f0f0}
-.arow .th{width:52px;height:52px;border:1px solid #e2ddd4;background:#efece6;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;color:#999}
-.arow .th img{width:100%;height:100%;object-fit:cover}
-.arow .info{flex:1}.arow .info b{display:block;font-size:13px;text-transform:uppercase}
-.arow .info small{color:#999;font-size:11px}
-.arow button{padding:8px 12px;border:1px solid #b9a8c6;background:#f3eef6;color:#7a5a8a;border-radius:4px;cursor:pointer;font-size:11px;font-weight:700;text-transform:uppercase}
-.lightbox{display:none;position:fixed;inset:0;background:rgba(20,18,16,.92);z-index:200;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
-.lightbox.on{display:flex}
-.lightbox img{max-width:92vw;max-height:88vh;object-fit:contain;border:2px solid #f7f5f1;border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,.6);cursor:default}
-.lightbox .lb-close{position:absolute;top:18px;right:24px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer;line-height:1}
-.lightbox .lb-cap{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#efece6;font-size:12px;letter-spacing:1px;text-transform:uppercase;background:rgba(0,0,0,.4);padding:6px 14px;border-radius:20px}
 </style>
 </head>
 <body>
 <div class="page">
-  <div class="topbar">
-    <span>Wholesale Edition - Kay Poterie</span>
-    <div class="status vis" id="statusBox" onclick="openLogin()"><span class="d"></span><span id="statusTxt">VISITEUR</span></div>
-    <span class="tag" id="roleTag">VISITEUR</span>
-  </div>
+  <div class="topbar"><span>Wholesale Edition - Kay Poterie</span><span>KAY POTERIE</span></div>
   <div class="title-block"><h1>Kay Poterie</h1><p>Seasonal Lookbook &amp; SKU Guide</p></div>
   <div class="toolbar">
     <input type="text" id="search" placeholder="Rechercher un produit / SKU...">
     <select id="fStatus"><option value="">Tous statuts</option><option>Sur commande</option><option>Disponible</option></select>
-    <select id="fColor"><option value="">Toutes couleurs</option><option>Terracotta</option><option>Blanc</option><option>Vert</option><option>Bronze</option></select>
-    <button class="reset" onclick="resetFilters()">R&#233;initialiser</button>
-    <button class="alt" id="editBtn" style="display:none" onclick="openAdmin()">G&#233;rer produits &amp; photos</button>
+    <button onclick="resetF()">Réinitialiser</button>
   </div>
   <div class="count" id="count"></div>
-  <div class="grid" id="grid"></div>
+  <div class="grid" id="grid">
+
+<div class="card" data-s="Sur commande" data-t="ti doudoune #pot-001"><div class="photo"><img src="https://i.ibb.co/mVnDYmFF/IMG-20261221-WA0004.jpg"><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-001</div><div class="name">Ti Doudoune</div><div class="dim">4 1/2 x 4 1/2</div><div class="foot"><span class="meta">Qte 2 | Décoration | 7 jours</span><span class="price">$15</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="baquets pour plantes #pot-002"><div class="photo"><img src="https://i.ibb.co/Dg4kzLZZ/IMG-20261221-WA0005.jpg"><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-002</div><div class="name">Baquets pour plantes</div><div class="dim">7 x 17 1/2</div><div class="foot"><span class="meta">Qte 2 | Planter | 7 jours</span><span class="price">$40</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="paniers tresses #pot-003"><div class="photo"><img src="https://i.ibb.co/j9sh1hcx/IMG-20261221-WA0003.jpg"><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-003</div><div class="name">Paniers Tressés</div><div class="dim">3 x 8 1/2</div><div class="foot"><span class="meta">Qte 4 | Divers | 7 jours</span><span class="price">$12</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="applique masque decoratif #pot-004"><div class="photo"><img src="https://i.ibb.co/Qvq8Xjdb/IMG-20261221-WA0007.jpg"><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-004</div><div class="name">Applique Masque Décoratif</div><div class="dim">7 x 10</div><div class="foot"><span class="meta">Qte 1 | Décoration | 8 jours</span><span class="price">$12</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="applique masque visage complet #pot-005"><div class="photo"><img src="https://i.ibb.co/S4vxmMMy/IMG-20261221-WA0008.jpg"><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-005</div><div class="name">Applique Masque Visage Complet</div><div class="dim">12 x 20</div><div class="foot"><span class="meta">Qte 1 | Planter | 7 jours</span><span class="price">$40</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="applique 1/2 visage #pot-006"><div class="photo"><img src="https://i.ibb.co/x8Xw3mxd/IMG-20261221-WA0009-1.jpg"><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-006</div><div class="name">Applique 1/2 Visage</div><div class="dim">10 x 18</div><div class="foot"><span class="meta">Qte 1 | Planter | 7 jours</span><span class="price">$40</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="applique 1/2 visage #pot-007"><div class="photo"><img src="https://i.ibb.co/chDv7vxh/IMG-20261221-WA0010.jpg"><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-007</div><div class="name">Applique 1/2 Visage</div><div class="dim">10 x 18</div><div class="foot"><span class="meta">Qte 2 | Planter | 7 jours</span><span class="price">$40</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="applique fesses #pot-008"><div class="photo"><img src="https://i.ibb.co/mCTGP2Tg/IMG-20261221-WA0011.jpg"><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-008</div><div class="name">Applique Fesses</div><div class="dim">10 x 14</div><div class="foot"><span class="meta">Qte 2 | Planter | 7 jours</span><span class="price">$40</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="pot bordure dentelée #pot-009"><div class="photo"><img src="https://i.ibb.co/d02Lm9d9/IMG-20261221-WA0012.jpg"><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-009</div><div class="name">Pot bordure dentelée</div><div class="dim">6 1/2 x 11</div><div class="foot"><span class="meta">Qte 1 | Planter | 7 jours</span><span class="price">$20</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="cruche #pot-010"><div class="photo"><span class="ph">Photo #POT-010</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-010</div><div class="name">Cruche</div><div class="dim">10 1/2 x 7 1/2</div><div class="foot"><span class="meta">Qte 2 | Water Container | 7 jours</span><span class="price">$10</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="pots orchidees ti johanne troues #pot-011"><div class="photo"><img src="https://i.ibb.co/rfKZng19/IMG-20261221-WA0013.jpg"><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-011</div><div class="name">Pots orchidées Ti Johanne Troués</div><div class="dim">8 x 10 1/2</div><div class="foot"><span class="meta">Qte 4 | Planter | 7 jours</span><span class="price">$12</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="pots orchidees ti johanne motifs #pot-012"><div class="photo"><span class="ph">Photo #POT-012</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-012</div><div class="name">Pots orchidées Ti Johanne Motifs</div><div class="dim">8 x 10 1/2</div><div class="foot"><span class="meta">Qte 3 | Planter | 7 jours</span><span class="price">$12</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="pots orchidees ti rose #pot-013"><div class="photo"><img src="https://i.ibb.co/ZzQ7R7X6/IMG-20261221-WA0006.jpg"><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-013</div><div class="name">Pots orchidées Ti Rose</div><div class="dim">7 x 4</div><div class="foot"><span class="meta">Qte 3 | Planter | 7 jours</span><span class="price">$12</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="lampe murale #pot-014"><div class="photo"><span class="ph">Photo #POT-014</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-014</div><div class="name">Lampe Murale</div><div class="dim">12 1/2 x 9</div><div class="foot"><span class="meta">Qte 1 | Abat Jour | 7 jours</span><span class="price">$50</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="pot long decoratif #pot-015"><div class="photo"><span class="ph">Photo #POT-015</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-015</div><div class="name">Pot Long Décoratif</div><div class="dim">24 x 16</div><div class="foot"><span class="meta">Qte 1 | Pot Décoratif | 10 jours</span><span class="price">$60</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="applique jeans #pot-016"><div class="photo"><span class="ph">Photo #POT-016</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-016</div><div class="name">Applique Jeans</div><div class="dim">10 x 14</div><div class="foot"><span class="meta">Qte 1 | Planter | 10 jours</span><span class="price">$50</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="cruche moyen #pot-017"><div class="photo"><span class="ph">Photo #POT-017</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-017</div><div class="name">Cruche Moyen</div><div class="dim">12 1/2 x 8 1/2</div><div class="foot"><span class="meta">Qte 1 | Water Container | 7 jours</span><span class="price">$15</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="applique 1/2 visage feuilles raisins #pot-018"><div class="photo"><span class="ph">Photo #POT-018</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-018</div><div class="name">Applique 1/2 Visage Feuilles Raisins</div><div class="dim">10 x 18</div><div class="foot"><span class="meta">Qte 1 | Planter | 7 jours</span><span class="price">$40</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="vasque #pot-019"><div class="photo"><span class="ph">Photo #POT-019</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-019</div><div class="name">Vasque</div><div class="dim">5 x 9</div><div class="foot"><span class="meta">Qte 11 | Divers | 7 jours</span><span class="price">$8</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="dame #pot-020"><div class="photo"><span class="ph">Photo #POT-020</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-020</div><div class="name">Dame</div><div class="dim">11 x 18</div><div class="foot"><span class="meta">Qte 1 | Decor | 10 jours</span><span class="price">$40</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="pot travaille #pot-021"><div class="photo"><span class="ph">Photo #POT-021</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-021</div><div class="name">Pot Travaillé</div><div class="dim">23 x 6</div><div class="foot"><span class="meta">Qte 1 | Decor | 7 jours</span><span class="price">$60</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="masque #pot-022"><div class="photo"><span class="ph">Photo #POT-022</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-022</div><div class="name">Masque</div><div class="dim">12 x 18</div><div class="foot"><span class="meta">Qte 2 | Decor | 7 jours</span><span class="price">$25</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="ti doudoune #pot-023"><div class="photo"><span class="ph">Photo #POT-023</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-023</div><div class="name">Ti Doudoune</div><div class="dim">5 x 4</div><div class="foot"><span class="meta">Qte 7 | Decor | 7 jours</span><span class="price">$15</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="lampe murale #pot-024"><div class="photo"><span class="ph">Photo #POT-024</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-024</div><div class="name">Lampe Murale</div><div class="dim">5 x 4</div><div class="foot"><span class="meta">Qte 2 | Abat jour | 12 jours</span><span class="price">$50</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="chapeau chinois #pot-025"><div class="photo"><span class="ph">Photo #POT-025</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-025</div><div class="name">Chapeau Chinois</div><div class="dim">14 x 15 / Stand 28</div><div class="foot"><span class="meta">Planter | 15 jours</span><span class="price">$70</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="buste #pot-026"><div class="photo"><span class="ph">Photo #POT-026</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-026</div><div class="name">Buste</div><div class="dim">8 x 5</div><div class="foot"><span class="meta">Déco / Vase | 7 jours</span><span class="price">$20</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="canari couche #pot-027"><div class="photo"><span class="ph">Photo #POT-027</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-027</div><div class="name">Canari Couché</div><div class="dim">12 x 8</div><div class="foot"><span class="meta">Déco / Planter | 15 jours</span><span class="price">$50</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="pots orchidees ti rose vernis #pot-028"><div class="photo"><span class="ph">Photo #POT-028</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-028</div><div class="name">Pots Orchidées Ti Rose Vernis</div><div class="dim">7 x 4</div><div class="foot"><span class="meta">Planter | 7 jours</span><span class="price">$12</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="baquets feuilles raisins #pot-029"><div class="photo"><span class="ph">Photo #POT-029</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-029</div><div class="name">Baquets Feuilles Raisins</div><div class="dim">7 x 17 1/2</div><div class="foot"><span class="meta">Planter | 7 jours</span><span class="price">$40</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="fontaine lion tete et cuvette #pot-030"><div class="photo"><span class="ph">Photo #POT-030</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-030</div><div class="name">Fontaine Lion: Tête et Cuvette</div><div class="dim">10 x 8</div><div class="foot"><span class="meta">Décor | 22 jours</span><span class="price">$220</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="neg mawon #pot-031"><div class="photo"><span class="ph">Photo #POT-031</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-031</div><div class="name">Nèg Mawon</div><div class="dim">8 x 6</div><div class="foot"><span class="meta">Sculpture / Decor | 7 jours</span><span class="price">$15</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="bain d'oiseau #pot-032"><div class="photo"><span class="ph">Photo #POT-032</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-032</div><div class="name">Bain d'oiseau</div><div class="dim">26 x 22</div><div class="foot"><span class="meta">Décor | 15 jours</span><span class="price">$90</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="tortue #pot-033"><div class="photo"><span class="ph">Photo #POT-033</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-033</div><div class="name">Tortue</div><div class="dim">10 x 10</div><div class="foot"><span class="meta">Planter | 15 jours</span><span class="price">$50</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="canari #pot-034"><div class="photo"><span class="ph">Photo #POT-034</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-034</div><div class="name">Canari</div><div class="dim">19 x 9</div><div class="foot"><span class="meta">Water Container | 7 jours</span><span class="price">$70</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="ti doudoune #pot-035"><div class="photo"><span class="ph">Photo #POT-035</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-035</div><div class="name">Ti Doudoune</div><div class="dim">5 x 5</div><div class="foot"><span class="meta">Décor | 7 jours</span><span class="price">$20</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="vasque #pot-036"><div class="photo"><span class="ph">Photo #POT-036</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-036</div><div class="name">Vasque</div><div class="dim">10 x 20</div><div class="foot"><span class="meta">Planter / Décor | 15 jours</span><span class="price">$60</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="botte #pot-037"><div class="photo"><span class="ph">Photo #POT-037</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-037</div><div class="name">Botte</div><div class="dim">8 x 14</div><div class="foot"><span class="meta">Planter | 15 jours</span><span class="price">$40</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="fontaine femme cruche #pot-038"><div class="photo"><span class="ph">Photo #POT-038</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-038</div><div class="name">Fontaine Femme Cruche</div><div class="dim">20 x 10</div><div class="foot"><span class="meta">Fontaine | 22 jours</span><span class="price">$200</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="tortue #pot-039"><div class="photo"><span class="ph">Photo #POT-039</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-039</div><div class="name">Tortue</div><div class="dim">7 x 10</div><div class="foot"><span class="meta">Planter | 10 jours</span><span class="price">$25</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="bougeoir kolibri #pot-040"><div class="photo"><span class="ph">Photo #POT-040</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-040</div><div class="name">Bougeoir Kolibri</div><div class="dim">7 x 11</div><div class="foot"><span class="meta">Lampe | 7 jours</span><span class="price">$15</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="carafe avec fleur #pot-041"><div class="photo"><span class="ph">Photo #POT-041</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-041</div><div class="name">Carafe avec Fleur</div><div class="dim">8 x 5</div><div class="foot"><span class="meta">Pot de Service | 7 jours</span><span class="price">$25</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="paniers #pot-042"><div class="photo"><span class="ph">Photo #POT-042</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-042</div><div class="name">Paniers</div><div class="dim">7 x 11</div><div class="foot"><span class="meta">Planter / Décor | 15 jours</span><span class="price">$20</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="bann rara #pot-043"><div class="photo"><span class="ph">Photo #POT-043</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-043</div><div class="name">Bann Rara</div><div class="dim">10 x 20</div><div class="foot"><span class="meta">Qte 1 | Décor | 40 jours</span><span class="price">$0</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="masque colore #pot-044"><div class="photo"><span class="ph">Photo #POT-044</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-044</div><div class="name">Masque Coloré</div><div class="dim">7 x 5</div><div class="foot"><span class="meta">Décor | 7 jours</span><span class="price">$15</span></div></div></div>
+
+<div class="card" data-s="Disponible" data-t="ti bol marasa 1 place #pot-045"><div class="photo"><span class="ph">Photo #POT-045</span><span class="badge dispo">Disponible</span></div><div class="body"><div class="sku">SKU: #POT-045</div><div class="name">Ti bòl Marasa 1 place</div><div class="dim">5 1/2 x 4 1/2</div><div class="foot"><span class="meta">Qte 1 | Service / Decor | 7 jours</span><span class="price">$5</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="grenouille #pot-046"><div class="photo"><span class="ph">Photo #POT-046</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-046</div><div class="name">Grenouille</div><div class="dim">14 x 10</div><div class="foot"><span class="meta">Planter | 25 jours</span><span class="price">$70</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="ti doudoune #pot-047"><div class="photo"><span class="ph">Photo #POT-047</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-047</div><div class="name">Ti Doudoune</div><div class="dim">8 x 7</div><div class="foot"><span class="meta">Sculpture / Décor | 7 jours</span><span class="price">$25</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="pots pour succulents #pot-048"><div class="photo"><span class="ph">Photo #POT-048</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-048</div><div class="name">Pots pour succulents</div><div class="dim">7 x 6</div><div class="foot"><span class="meta">Planter | 7 jours</span><span class="price">$7</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="pots pour succulents #pot-049"><div class="photo"><span class="ph">Photo #POT-049</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-049</div><div class="name">Pots pour succulents</div><div class="dim">8 x 7</div><div class="foot"><span class="meta">Planter | 7 jours</span><span class="price">$8</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="pots pour succulents #pot-050"><div class="photo"><span class="ph">Photo #POT-050</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-050</div><div class="name">Pots pour succulents</div><div class="dim">9 x 8</div><div class="foot"><span class="meta">Planter | 7 jours</span><span class="price">$9</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="chapeau chinois a accrocher #pot-051"><div class="photo"><span class="ph">Photo #POT-051</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-051</div><div class="name">Chapeau Chinois à accrocher</div><div class="dim">5 x 10</div><div class="foot"><span class="meta">Planter | 7 jours</span><span class="price">$30</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="vasque vernis #pot-052"><div class="photo"><span class="ph">Photo #POT-052</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-052</div><div class="name">Vasque Vernis</div><div class="dim">9 x 18</div><div class="foot"><span class="meta">Décor / Planter | 10 jours</span><span class="price">$60</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="canari #pot-053"><div class="photo"><span class="ph">Photo #POT-053</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-053</div><div class="name">Canari</div><div class="dim">16 x 7</div><div class="foot"><span class="meta">Water Container | 7 jours</span><span class="price">$50</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="boule decorative #pot-054"><div class="photo"><span class="ph">Photo #POT-054</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-054</div><div class="name">Boule Décorative</div><div class="dim">7 1/2 x 8 1/2</div><div class="foot"><span class="meta">Qte 1 | Décor Jardin | 8 jours</span><span class="price">$15</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="boule decorative multi trous #pot-055"><div class="photo"><span class="ph">Photo #POT-055</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-055</div><div class="name">Boule Décorative Multi Trous</div><div class="dim">7 1/2 x 8 1/2</div><div class="foot"><span class="meta">Qte 1 | Décor Jardin | 8 jours</span><span class="price">$15</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="boule decorative spirale #pot-056"><div class="photo"><span class="ph">Photo #POT-056</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-056</div><div class="name">Boule Décorative Spirale</div><div class="dim">7 1/2 x 8 1/2</div><div class="foot"><span class="meta">Qte 1 | Décor Jardin | 8 jours</span><span class="price">$15</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="boule decorative multi trous #pot-057"><div class="photo"><span class="ph">Photo #POT-057</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-057</div><div class="name">Boule Décorative Multi Trous</div><div class="dim">7 1/2 x 8 1/2</div><div class="foot"><span class="meta">Qte 1 | Décor Jardin | 8 jours</span><span class="price">$15</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="boule decor couronne #pot-058"><div class="photo"><span class="ph">Photo #POT-058</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-058</div><div class="name">Boule Décor Couronne</div><div class="dim">7 1/2 x 8 1/2</div><div class="foot"><span class="meta">Qte 1 | Décor Jardin | 8 jours</span><span class="price">$15</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="boule decor multi boules #pot-059"><div class="photo"><span class="ph">Photo #POT-059</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-059</div><div class="name">Boule Décor Multi Boules</div><div class="dim">7 1/2 x 8 1/2</div><div class="foot"><span class="meta">Qte 1 | Décor Jardin | 8 jours</span><span class="price">$15</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="cendrier #pot-060"><div class="photo"><span class="ph">Photo #POT-060</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-060</div><div class="name">Cendrier</div><div class="dim">2 x 11</div><div class="foot"><span class="meta">Qte 1 | Décor | 7 jours</span><span class="price">$15</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="assiette decorative #pot-061"><div class="photo"><span class="ph">Photo #POT-061</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-061</div><div class="name">Assiette Décorative</div><div class="dim">7 x 7</div><div class="foot"><span class="meta">Qte 1 | Décor à Accrocher | 10 jours</span><span class="price">$15</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="masque decoratif #pot-062"><div class="photo"><span class="ph">Photo #POT-062</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-062</div><div class="name">Masque Décoratif</div><div class="dim">7 x 10</div><div class="foot"><span class="meta">Qte 1 | Décor à Accrocher | 8 jours</span><span class="price">$12</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="bol marasa 2 places #pot-063"><div class="photo"><span class="ph">Photo #POT-063</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-063</div><div class="name">Bòl Marasa 2 places</div><div class="dim">5 1/2 x 8 1/2</div><div class="foot"><span class="meta">Qte 1 | Service / Décor | 7 jours</span><span class="price">$10</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="bol marasa 3 places #pot-064"><div class="photo"><span class="ph">Photo #POT-064</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-064</div><div class="name">Bòl Marasa 3 places</div><div class="dim">5 1/2 x 8 1/2</div><div class="foot"><span class="meta">Qte 1 | Service / Décor | 7 jours</span><span class="price">$20</span></div></div></div>
+
+<div class="card" data-s="Sur commande" data-t="buste avec epaules #pot-065"><div class="photo"><span class="ph">Photo #POT-065</span><span class="badge cmd">Sur commande</span></div><div class="body"><div class="sku">SKU: #POT-065</div><div class="name">Buste avec Épaules</div><div class="dim">7 x 6 1/2</div><div class="foot"><span class="meta">Décor / Vase | 7 jours</span><span class="price">$20</span></div></div></div>
+
+  </div>
   <div class="footbar"><span>Kay Poterie - Wholesale Trade Catalogue</span><span>Page 01 / Autumn-Winter<br>For Trade Inquiries</span></div>
 </div>
-<div class="overlay" id="loginOverlay"><div class="modal" style="max-width:400px">
-  <h2>Acc&#232;s restreint</h2>
-  <p style="font-size:13px;color:#666;margin-bottom:12px">Code pour modifier prix, tailles et photos.</p>
-  <input type="password" id="loginInput" class="inp" placeholder="Code..." onkeydown="if(event.key==='Enter')doLogin()">
-  <div class="actions"><button class="save" onclick="doLogin()">Se connecter</button><button class="close" onclick="closeLogin()">Annuler</button></div>
-  <p class="tip" id="loginMsg"></p>
-</div></div>
-<div class="overlay" id="adminOverlay"><div class="modal">
-  <h2>G&#233;rer les produits</h2>
-  <button class="save" style="width:100%;padding:12px;border:none;border-radius:4px;cursor:pointer;font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700;background:#b9a8c6;color:#fff" onclick="openForm(null)">+ Ajouter un produit</button>
-  <div id="adminList" style="margin-top:12px;max-height:300px;overflow:auto"></div>
-  <button class="bigBtn" onclick="exportHTML()">T&#233;l&#233;charger pour GitHub</button>
-  <div class="actions"><button class="close" onclick="closeAdmin()">Fermer</button></div>
-  <p class="tip">Apr&#232;s chaque modif : bouton vert, puis Upload sur GitHub. Le lien montre la nouvelle version.</p>
-</div></div>
-<div class="overlay" id="formOverlay"><div class="modal">
-  <h2 id="formTitle">Modifier</h2>
-  <label class="lbl">Nom du produit</label><input id="fName" class="inp">
-  <div class="row2"><div><label class="lbl">Prix ($)</label><input id="fPrice" class="inp" type="number"></div><div><label class="lbl">D&#233;lai (jours)</label><input id="fTime" class="inp" type="number"></div></div>
-  <div class="row2"><div><label class="lbl">Taille / Dimensions</label><input id="fDim" class="inp"></div><div><label class="lbl">Couleur</label><input id="fCol" class="inp"></div></div>
-  <div class="row2"><div><label class="lbl">Type</label><select id="fUtil" class="inp"><option>Planter</option><option>D&#233;coration</option><option>D&#233;cor</option><option>Water Container</option><option>Abat Jour</option><option>Service / Decor</option><option>D&#233;cor Jardin</option><option>D&#233;cor a Accrocher</option><option>D&#233;cor / Vase</option><option>Sculpture / Decor</option><option>Planter / D&#233;cor</option><option>Divers</option></select></div><div><label class="lbl">Statut</label><select id="fStat" class="inp"><option>Sur commande</option><option>Disponible</option></select></div></div>
-  <div class="linkBox"><h3>Lien de la photo</h3><p class="hint">Va sur imgbb.com, envoie la photo, copie le lien <b>https://i.ibb.co/...jpg</b>, colle ici.</p><div class="linkRow"><input id="fUrl" class="inp" placeholder="https://i.ibb.co/xxxx/photo.jpg"><button onclick="testLink()">Tester</button></div><div id="linkMsg"></div></div>
-  <div class="galBox"><button onclick="document.getElementById('galInput').click()">Galerie / WhatsApp</button><input id="galInput" class="hiddenInput" type="file" accept="image/*" onchange="handleFile(this)"></div>
-  <img id="photoPreview">
-  <div class="actions"><button class="close" onclick="clearPhoto()">Retirer la photo</button><button class="save" onclick="saveProduct()">Enregistrer</button><button class="close" onclick="closeForm()">Annuler</button></div>
-</div></div>
-<div class="lightbox" id="lightbox" onclick="closeLightbox()"><button class="lb-close" onclick="closeLightbox()">X</button><img id="lightboxImg" onclick="event.stopPropagation()"><div class="lb-cap" id="lightboxCap"></div></div>
-<div class="toast" id="toast"></div>
 <script>
-var ADMIN="admin123";
-var PRICE_KEY="kp_price",IMG_KEY="kp_img",SESSION_KEY="kp_session";
-var session=JSON.parse(localStorage.getItem(SESSION_KEY)||"null");
-var priceOv=JSON.parse(localStorage.getItem(PRICE_KEY)||"{}");
-var imgOv=JSON.parse(localStorage.getItem(IMG_KEY)||"{}");
-var PHOTOS={
-"#POT-001":"https://i.ibb.co/mVnDYmFF/IMG-20261221-WA0004.jpg",
-"#POT-002":"https://i.ibb.co/Dg4kzLZZ/IMG-20261221-WA0005.jpg",
-"#POT-003":"https://i.ibb.co/j9sh1hcx/IMG-20261221-WA0003.jpg",
-"#POT-004":"https://i.ibb.co/Qvq8Xjdb/IMG-20261221-WA0007.jpg",
-"#POT-005":"https://i.ibb.co/S4vxmMMy/IMG-20261221-WA0008.jpg",
-"#POT-006":"https://i.ibb.co/x8Xw3mxd/IMG-20261221-WA0009-1.jpg",
-"#POT-007":"https://i.ibb.co/chDv7vxh/IMG-20261221-WA0010.jpg",
-"#POT-008":"https://i.ibb.co/mCTGP2Tg/IMG-20261221-WA0011.jpg",
-"#POT-009":"https://i.ibb.co/d02Lm9d9/IMG-20261221-WA0012.jpg",
-"#POT-011":"https://i.ibb.co/rfKZng19/IMG-20261221-WA0013.jpg",
-"#POT-013":"https://i.ibb.co/ZzQ7R7X6/IMG-20261221-WA0006.jpg"
-};
-var DEMO={planter:'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=700&q=70',masque:'https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?auto=format&fit=crop&w=700&q=70',decor:'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=700&q=70',sculpture:'https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=700&q=70',fontaine:'https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=700&q=70',service:'https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=700&q=70',lampe:'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=70',panier:'https://images.unsplash.com/photo-1590422749897-3d1a4f80f91e?auto=format&fit=crop&w=700&q=70'};
-function catOf(p){var u=(p.util||"").toLowerCase();var n=(p.name||"").toLowerCase();
-if(u.indexOf("fontaine")>-1)return"fontaine";
-if(u.indexOf("abat")>-1||u.indexOf("lampe")>-1||n.indexOf("bougeoir")>-1)return"lampe";
-if(u.indexOf("panier")>-1||n.indexOf("panier")>-1)return"panier";
-if(u.indexOf("masque")>-1||u.indexOf("applique")>-1||n.indexOf("applique")>-1||n.indexOf("masque")>-1)return"masque";
-if(u.indexOf("sculpture")>-1||u.indexOf("buste")>-1||u.indexOf("vase")>-1||n.indexOf("buste")>-1||n.indexOf("tortue")>-1||n.indexOf("grenouille")>-1||n.indexOf("canari")>-1||n.indexOf("dame")>-1||n.indexOf("mawon")>-1)return"sculpture";
-if(u.indexOf("water")>-1||u.indexOf("service")>-1||n.indexOf("cruche")>-1||n.indexOf("carafe")>-1||n.indexOf("marasa")>-1)return"service";
-if(u.indexOf("planter")>-1||u.indexOf("jardin")>-1||n.indexOf("baquet")>-1||n.indexOf("orchidee")>-1||n.indexOf("succulent")>-1||n.indexOf("botte")>-1||n.indexOf("chapeau")>-1||n.indexOf("vasque")>-1)return"planter";
-return"decor";}
-var FALLBACK=[
-{sku:"#POT-001",name:"Ti Doudoune",qty:2,status:"Sur commande",dim:'4 1/2 x 4 1/2',color:"Blanc",util:"Decoration",price:15,time:"7 jours"},
-{sku:"#POT-002",name:"Baquets pour plantes",qty:2,status:"Sur commande",dim:'7 x 17 1/2',color:"Terracotta",util:"Planter",price:40,time:"7 jours"},
-{sku:"#POT-003",name:"Paniers Tresses",qty:4,status:"Sur commande",dim:'3 x 8 1/2',color:"Terracotta, blanc",util:"Divers",price:12,time:"7 jours"},
-{sku:"#POT-004",name:"Applique Masque Decoratif",qty:1,status:"Sur commande",dim:'7 x 10',color:"Vert",util:"Decoration",price:12,time:"8 jours"},
-{sku:"#POT-005",name:"Applique Masque Visage Complet",qty:1,status:"Sur commande",dim:'12 x 20',color:"Blanc",util:"Planter",price:40,time:"7 jours"},
-{sku:"#POT-006",name:"Applique 1/2 Visage",qty:1,status:"Sur commande",dim:'10 x 18',color:"Vert",util:"Planter",price:40,time:"7 jours"},
-{sku:"#POT-007",name:"Applique 1/2 Visage",qty:2,status:"Sur commande",dim:'10 x 18',color:"Blanc",util:"Planter",price:40,time:"7 jours"},
-{sku:"#POT-008",name:"Applique Fesses",qty:2,status:"Sur commande",dim:'10 x 14',color:"Terracotta",util:"Planter",price:40,time:"7 jours"},
-{sku:"#POT-009",name:"Pot bordure dentelee",qty:1,status:"Sur commande",dim:'6 1/2 x 11',color:"Terracotta",util:"Planter",price:20,time:"7 jours"},
-{sku:"#POT-010",name:"Cruche",qty:2,status:"Sur commande",dim:'10 1/2 x 7 1/2',color:"Terracotta",util:"Water Container",price:10,time:"7 jours"},
-{sku:"#POT-011",name:"Pots orchidees Ti Johanne Troues",qty:4,status:"Sur commande",dim:'8 x 10 1/2',color:"Terracotta",util:"Planter",price:12,time:"7 jours"},
-{sku:"#POT-012",name:"Pots orchidees Ti Johanne Motifs",qty:3,status:"Sur commande",dim:'8 x 10 1/2',color:"Terracotta",util:"Planter",price:12,time:"7 jours"},
-{sku:"#POT-013",name:"Pots orchidees Ti Rose",qty:3,status:"Sur commande",dim:'7 x 4',color:"Terracotta",util:"Planter",price:12,time:"7 jours"},
-{sku:"#POT-014",name:"Lampe Murale",qty:1,status:"Sur commande",dim:'12 1/2 x 9',color:"Terracotta",util:"Abat Jour",price:50,time:"7 jours"},
-{sku:"#POT-015",name:"Pot Long Decoratif",qty:1,status:"Sur commande",dim:'24 x 16',color:"Blanc",util:"Pot Decoratif",price:60,time:"10 jours"},
-{sku:"#POT-016",name:"Applique Jeans",qty:1,status:"Sur commande",dim:'10 x 14',color:"Denim",util:"Planter",price:50,time:"10 jours"},
-{sku:"#POT-017",name:"Cruche Moyen",qty:1,status:"Sur commande",dim:'12 1/2 x 8 1/2',color:"Terracotta",util:"Water Container",price:15,time:"7 jours"},
-{sku:"#POT-018",name:"Applique 1/2 Visage Feuilles Raisins",qty:1,status:"Sur commande",dim:'10 x 18',color:"Terracotta",util:"Planter",price:40,time:"7 jours"},
-{sku:"#POT-019",name:"Vasque",qty:11,status:"Sur commande",dim:'5 x 9',color:"Terracotta",util:"Divers",price:8,time:"7 jours"},
-{sku:"#POT-020",name:"Dame",qty:1,status:"Sur commande",dim:'11 x 18',color:"Blue",util:"Decor",price:40,time:"10 jours"},
-{sku:"#POT-021",name:"Pot Travaille",qty:1,status:"Sur commande",dim:'23 x 6',color:"Multi Couleur",util:"Decor",price:60,time:"7 jours"},
-{sku:"#POT-022",name:"Masque",qty:2,status:"Sur commande",dim:'12 x 18',color:"Vert / Or",util:"Decor",price:25,time:"7 jours"},
-{sku:"#POT-023",name:"Ti Doudoune",qty:7,status:"Sur commande",dim:'5 x 4',color:"Bronze / Green",util:"Decor",price:15,time:"7 jours"},
-{sku:"#POT-024",name:"Lampe Murale",qty:2,status:"Sur commande",dim:'5 x 4',color:"Creme",util:"Abat jour",price:50,time:"12 jours"},
-{sku:"#POT-025",name:"Chapeau Chinois",qty:0,status:"Sur commande",dim:'14 x 15 / Stand 28',color:"Terracotta",util:"Planter",price:70,time:"15 jours"},
-{sku:"#POT-026",name:"Buste",qty:0,status:"Sur commande",dim:'8 x 5',color:"Terracotta",util:"Deco / Vase",price:20,time:"7 jours"},
-{sku:"#POT-027",name:"Canari Couche",qty:0,status:"Sur commande",dim:'12 x 8',color:"Terracotta",util:"Deco / Planter",price:50,time:"15 jours"},
-{sku:"#POT-028",name:"Pots Orchidees Ti Rose Vernis",qty:0,status:"Sur commande",dim:'7 x 4',color:"Terracotta Vernis",util:"Planter",price:12,time:"7 jours"},
-{sku:"#POT-029",name:"Baquets Feuilles Raisins",qty:0,status:"Sur commande",dim:'7 x 17 1/2',color:"Terracotta",util:"Planter",price:40,time:"7 jours"},
-{sku:"#POT-030",name:"Fontaine Lion: Tete et Cuvette",qty:0,status:"Sur commande",dim:'10 x 8',color:"Terracotta",util:"Decor",price:220,time:"22 jours"},
-{sku:"#POT-031",name:"Neg Mawon",qty:0,status:"Sur commande",dim:'8 x 6',color:"Dark Bronze",util:"Sculpture / Decor",price:15,time:"7 jours"},
-{sku:"#POT-032",name:"Bain d'oiseau",qty:0,status:"Sur commande",dim:'26 x 22',color:"Terracotta",util:"Decor",price:90,time:"15 jours"},
-{sku:"#POT-033",name:"Tortue",qty:0,status:"Sur commande",dim:'10 x 10',color:"Terracotta",util:"Planter",price:50,time:"15 jours"},
-{sku:"#POT-034",name:"Canari",qty:0,status:"Sur commande",dim:'19 x 9',color:"Terracotta",util:"Water Container",price:70,time:"7 jours"},
-{sku:"#POT-035",name:"Ti Doudoune",qty:0,status:"Sur commande",dim:'5 x 5',color:"Vert / Bronze",util:"Decor",price:20,time:"7 jours"},
-{sku:"#POT-036",name:"Vasque",qty:0,status:"Sur commande",dim:'10 x 20',color:"Terracotta",util:"Planter / Decor",price:60,time:"15 jours"},
-{sku:"#POT-037",name:"Botte",qty:0,status:"Sur commande",dim:'8 x 14',color:"Terracotta",util:"Planter",price:40,time:"15 jours"},
-{sku:"#POT-038",name:"Fontaine Femme Cruche",qty:0,status:"Sur commande",dim:'20 x 10',color:"Bronze",util:"Fontaine",price:200,time:"22 jours"},
-{sku:"#POT-039",name:"Tortue",qty:0,status:"Sur commande",dim:'7 x 10',color:"Bronze / Vert",util:"Planter",price:25,time:"10 jours"},
-{sku:"#POT-040",name:"Bougeoir Kolibri",qty:0,status:"Sur commande",dim:'7 x 11',color:"Terracotta",util:"Lampe",price:15,time:"7 jours"},
-{sku:"#POT-041",name:"Carafe avec Fleur",qty:0,status:"Sur commande",dim:'8 x 5',color:"Terracotta",util:"Pot de Service",price:25,time:"7 jours"},
-{sku:"#POT-042",name:"Paniers",qty:0,status:"Sur commande",dim:'7 x 11',color:"Varie",util:"Planter / Decor",price:20,time:"15 jours"},
-{sku:"#POT-043",name:"Bann Rara",qty:1,status:"Sur commande",dim:'10 x 20',color:"Varie",util:"Decor",price:0,time:"40 jours"},
-{sku:"#POT-044",name:"Masque Colore",qty:0,status:"Sur commande",dim:'7 x 5',color:"Vert",util:"Decor",price:15,time:"7 jours"},
-{sku:"#POT-045",name:"Ti bol Marasa 1 place",qty:1,status:"Disponible",dim:'5 1/2 x 4 1/2',color:"Terracotta",util:"Service / Decor",price:5,time:"7 jours"},
-{sku:"#POT-046",name:"Grenouille",qty:0,status:"Sur commande",dim:'14 x 10',color:"Terracotta",util:"Planter",price:70,time:"25 jours"},
-{sku:"#POT-047",name:"Ti Doudoune",qty:0,status:"Sur commande",dim:'8 x 7',color:"Rose / Blanc",util:"Sculpture / Decor",price:25,time:"7 jours"},
-{sku:"#POT-048",name:"Pots pour succulents",qty:0,status:"Sur commande",dim:'7 x 6',color:"Terracotta",util:"Planter",price:7,time:"7 jours"},
-{sku:"#POT-049",name:"Pots pour succulents",qty:0,status:"Sur commande",dim:'8 x 7',color:"Terracotta",util:"Planter",price:8,time:"7 jours"},
-{sku:"#POT-050",name:"Pots pour succulents",qty:0,status:"Sur commande",dim:'9 x 8',color:"Terracotta",util:"Planter",price:9,time:"7 jours"},
-{sku:"#POT-051",name:"Chapeau Chinois a accrocher",qty:0,status:"Sur commande",dim:'5 x 10',color:"Terracotta / Blanc",util:"Planter",price:30,time:"7 jours"},
-{sku:"#POT-052",name:"Vasque Vernis",qty:0,status:"Sur commande",dim:'9 x 18',color:"Vernis / Blanc / Bleu",util:"Decor / Planter",price:60,time:"10 jours"},
-{sku:"#POT-053",name:"Canari",qty:0,status:"Sur commande",dim:'16 x 7',color:"Terracotta",util:"Water Container",price:50,time:"7 jours"},
-{sku:"#POT-054",name:"Boule Decorative",qty:1,status:"Sur commande",dim:'7 1/2 x 8 1/2',color:"Blanchatre",util:"Decor Jardin",price:15,time:"8 jours"},
-{sku:"#POT-055",name:"Boule Decorative Multi Trous",qty:1,status:"Sur commande",dim:'7 1/2 x 8 1/2',color:"Blanchatre",util:"Decor Jardin",price:15,time:"8 jours"},
-{sku:"#POT-056",name:"Boule Decorative Spirale",qty:1,status:"Sur commande",dim:'7 1/2 x 8 1/2',color:"Vert",util:"Decor Jardin",price:15,time:"8 jours"},
-{sku:"#POT-057",name:"Boule Decorative Multi Trous",qty:1,status:"Sur commande",dim:'7 1/2 x 8 1/2',color:"Vert",util:"Decor Jardin",price:15,time:"8 jours"},
-{sku:"#POT-058",name:"Boule Decor Couronne",qty:1,status:"Sur commande",dim:'7 1/2 x 8 1/2',color:"Vert",util:"Decor Jardin",price:15,time:"8 jours"},
-{sku:"#POT-059",name:"Boule Decor Multi Boules",qty:1,status:"Sur commande",dim:'7 1/2 x 8 1/2',color:"Vert",util:"Decor Jardin",price:15,time:"8 jours"},
-{sku:"#POT-060",name:"Cendrier",qty:1,status:"Sur commande",dim:'2 x 11',color:"Vert",util:"Decor",price:15,time:"7 jours"},
-{sku:"#POT-061",name:"Assiette Decorative",qty:1,status:"Sur commande",dim:'7 x 7',color:"Multi",util:"Decor a Accrocher",price:15,time:"10 jours"},
-{sku:"#POT-062",name:"Masque Decoratif",qty:1,status:"Sur commande",dim:'7 x 10',color:"Blanchatre",util:"Decor a Accrocher",price:12,time:"8 jours"},
-{sku:"#POT-063",name:"Bol Marasa 2 places",qty:1,status:"Sur commande",dim:'5 1/2 x 8 1/2',color:"Terracotta",util:"Service / Decor",price:10,time:"7 jours"},
-{sku:"#POT-064",name:"Bol Marasa 3 places",qty:1,status:"Sur commande",dim:'5 1/2 x 8 1/2',color:"Terracotta",util:"Service / Decor",price:20,time:"7 jours"},
-{sku:"#POT-065",name:"Buste avec Epaules",qty:0,status:"Sur commande",dim:'7 x 6 1/2',color:"Terracotta",util:"Decor / Vase",price:20,time:"7 jours"}
-];
-var products=FALLBACK.slice();
-var editingSku=null,tempImg=null;
-function canEdit(){return session&&session.type==="admin";}
-function updateLockUI(){
-var box=document.getElementById("statusBox"),txt=document.getElementById("statusTxt"),tag=document.getElementById("roleTag"),eb=document.getElementById("editBtn");
-if(session){box.className="status adm";txt.textContent="ADMIN - connecte";tag.textContent="ADMIN";eb.style.display="inline-block";}
-else{box.className="status vis";txt.textContent="VISITEUR";tag.textContent="VISITEUR";eb.style.display="none";}
-}
-function openLogin(){
-if(session){if(confirm("Se deconnecter ?")){session=null;localStorage.removeItem(SESSION_KEY);updateLockUI();render();toast("Deconnecte");}return;}
-document.getElementById("loginOverlay").classList.add("on");
-document.getElementById("loginInput").value="";document.getElementById("loginMsg").textContent="";
-setTimeout(function(){document.getElementById("loginInput").focus();},100);
-}
-function closeLogin(){document.getElementById("loginOverlay").classList.remove("on");}
-function doLogin(){
-var v=document.getElementById("loginInput").value.trim(),msg=document.getElementById("loginMsg");
-if(v===ADMIN){session={type:"admin",name:"Admin"};localStorage.setItem(SESSION_KEY,JSON.stringify(session));closeLogin();updateLockUI();render();toast("Connecte en ADMIN");return;}
-msg.textContent="Code invalide";
-}
-function hex(c){var l=(c||"").toLowerCase();var m=[["blanch","f0ece4"],["blanc","f5f0e8"],["creme","f5f0dc"],["terracotta","c4704b"],["vert","6b8f71"],["blue","7ba3c4"],["bleu","7ba3c4"],["bronze","a0784c"],["denim","5b7fa6"],["rose","d4a0a0"],["or","c9a84c"],["multi","b9a8c9"],["varie","b9a8c9"],["vernis","9bb8c6"]];for(var i=0;i<m.length;i++){if(l.indexOf(m[i][0])>-1)return "#"+m[i][1];}return "#d4c5a0";}
-function getImg(p){return imgOv[p.sku]||p.img||PHOTOS[p.sku]||DEMO[catOf(p)]||"";}
-function render(){
-var g=document.getElementById("grid");g.innerHTML="";
-var s=document.getElementById("search").value.toLowerCase();
-var fs=document.getElementById("fStatus").value;
-var fc=document.getElementById("fColor").value;
-var shown=products.filter(function(p){
-if(fs&&p.status.indexOf(fs)<0)return false;
-if(fc&&p.color.toLowerCase().indexOf(fc.toLowerCase())<0)return false;
-if(s&&p.name.toLowerCase().indexOf(s)<0&&p.sku.toLowerCase().indexOf(s)<0)return false;
-return true;
-});
-document.getElementById("count").textContent=shown.length+" produit"+(shown.length>1?"s":"")+" affiche"+(shown.length>1?"s":"");
-if(!shown.length){g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px;color:#888">Aucun produit.</div>';return;}
-var html="";
-for(var i=0;i<shown.length;i++){
-var p=shown[i];
-var price=(priceOv[p.sku]!==undefined)?priceOv[p.sku]:p.price;
-var img=getImg(p);
-var bc=p.status.toLowerCase().indexOf("dispo")>-1?"dispo":"cmd";
-var parts=(p.color||"").split(/[,\/]/),dots="";
-for(var j=0;j<parts.length;j++){dots+='<span class="dot" style="background:'+hex(parts[j])+'" title="'+parts[j].trim()+'"></span>';}
-var imgTag=img?'<img src="'+img+'" onclick="openLightbox(\''+p.sku+'\')" onerror="this.style.display=\'none\'">':'<span class="ph">Photo '+p.sku+'</span>';
-var photo='<div class="photo">'+imgTag+'<span class="badge '+bc+'">'+p.status+'</span>'+(canEdit()?'<span class="addimg" onclick="event.stopPropagation();openForm(\''+p.sku+'\')">Photo</span>':'')+'</div>';
-html+='<div class="card'+(canEdit()?' editable':'')+'">'+photo+'<div class="body"><div class="sku">SKU: '+p.sku+'</div><div class="name">'+p.name+'</div><div class="dim">'+p.dim+'</div><div class="dots">'+dots+'</div><div class="foot"><span class="meta">Qte '+p.qty+' | '+p.util+' | '+p.time+'</span><span class="price">$'+price+'</span></div></div></div>';
-}
-g.innerHTML=html;
-}
-function openLightbox(sku){
-var p=products.find(function(x){return x.sku===sku;});if(!p)return;
-var src=getImg(p);if(!src)return;
-document.getElementById("lightboxImg").src=src;
-document.getElementById("lightboxCap").textContent=p.name+" - "+p.sku;
-document.getElementById("lightbox").classList.add("on");document.body.style.overflow="hidden";
-}
-function closeLightbox(){document.getElementById("lightbox").classList.remove("on");document.body.style.overflow="";}
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLightbox();});
-function resetFilters(){document.getElementById("search").value="";document.getElementById("fStatus").value="";document.getElementById("fColor").value="";render();toast("Filtres reinitialises");}
-function openAdmin(){if(!canEdit()){toast("Acces refuse");return;}renderAdmin();document.getElementById("adminOverlay").classList.add("on");}
-function closeAdmin(){document.getElementById("adminOverlay").classList.remove("on");}
-function renderAdmin(){
-var html="";
-for(var i=0;i<products.length;i++){var p=products[i];var img=getImg(p);
-html+='<div class="arow"><div class="th">'+(img?'<img src="'+img+'">':'--')+'</div><div class="info"><b>'+p.name+'</b><small>'+p.sku+' - $'+p.price+' - '+p.dim+'</small></div><button onclick="openForm(\''+p.sku+'\')">Modifier</button></div>';
-}
-document.getElementById("adminList").innerHTML=html;
-}
-function openForm(sku){
-editingSku=sku;tempImg=null;
-document.getElementById("photoPreview").style.display="none";
-document.getElementById("galInput").value="";document.getElementById("fUrl").value="";document.getElementById("linkMsg").textContent="";
-if(sku){
-var p=products.find(function(x){return x.sku===sku;});
-document.getElementById("formTitle").textContent="Modifier "+sku;
-document.getElementById("fName").value=p.name;
-document.getElementById("fPrice").value=p.price||"";
-document.getElementById("fTime").value=parseInt(p.time)||7;
-document.getElementById("fDim").value=p.dim;
-document.getElementById("fCol").value=p.color;
-document.getElementById("fUtil").value=p.util;
-document.getElementById("fStat").value=p.status;
-var cur=imgOv[sku]||p.img||PHOTOS[sku]||"";
-if(cur){var pv=document.getElementById("photoPreview");pv.src=cur;pv.style.display="block";tempImg=cur;if(/^https?:/.test(cur)&&!/^data:/.test(cur))document.getElementById("fUrl").value=cur;}
-}else{
-document.getElementById("formTitle").textContent="Ajouter un produit";
-["fName","fPrice","fDim","fCol"].forEach(function(id){document.getElementById(id).value="";});
-document.getElementById("fTime").value=7;
-}
-document.getElementById("formOverlay").classList.add("on");
-}
-function closeForm(){document.getElementById("formOverlay").classList.remove("on");}
-function testLink(){
-var v=document.getElementById("fUrl").value.trim(),msg=document.getElementById("linkMsg");
-if(!v){msg.textContent="Colle un lien d'abord";msg.style.color="#c0392b";return;}
-if(!/^https:\/\/i\.ibb\.co\//i.test(v)){msg.textContent="Lien invalide: doit commencer par https://i.ibb.co/ et finir par .jpg";msg.style.color="#c0392b";return;}
-msg.textContent="Chargement...";msg.style.color="#888";
-var t=new Image();t.onload=function(){tempImg=v;var pv=document.getElementById("photoPreview");pv.src=v;pv.style.display="block";msg.textContent="Photo OK - clique Enregistrer";msg.style.color="#27ae60";};
-t.onerror=function(){msg.textContent="Impossible de charger. Verifie le lien (.jpg a la fin)";msg.style.color="#c0392b";};t.src=v;
-}
-function clearPhoto(){tempImg="";document.getElementById("photoPreview").style.display="none";document.getElementById("fUrl").value="";document.getElementById("linkMsg").textContent="";document.getElementById("galInput").value="";}
-function handleFile(inp){
-var f=inp.files[0];if(!f)return;var r=new FileReader();
-r.onload=function(){var im=new Image();im.onload=function(){
-var max=400,sc=Math.min(1,max/Math.max(im.width,im.height));var c=document.createElement("canvas");
-c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-tempImg=c.toDataURL("image/jpeg",0.5);var pv=document.getElementById("photoPreview");pv.src=tempImg;pv.style.display="block";document.getElementById("fUrl").value="";
-document.getElementById("linkMsg").textContent="Photo chargee (petite, ca passera sur GitHub).";document.getElementById("linkMsg").style.color="#27ae60";
-};im.src=r.result;};r.readAsDataURL(f);
-}
-function saveProduct(){
-var nm=document.getElementById("fName").value.trim();if(!nm){toast("Nom requis !");return;}
-var d={name:nm,price:parseFloat(document.getElementById("fPrice").value)||0,time:(parseInt(document.getElementById("fTime").value)||7)+" jours",dim:document.getElementById("fDim").value.trim()||"-",color:document.getElementById("fCol").value.trim()||"-",util:document.getElementById("fUtil").value,status:document.getElementById("fStat").value};
-if(editingSku){var p=products.find(function(x){return x.sku===editingSku;});for(var k in d)p[k]=d[k];if(tempImg)imgOv[editingSku]=tempImg;else delete imgOv[editingSku];}
-else{var n=1;while(products.some(function(x){return x.sku==="#POT-"+String(n).padStart(3,"0");}))n++;d.sku="#POT-"+String(n).padStart(3,"0");d.qty=0;if(tempImg)imgOv[d.sku]=tempImg;products.push(d);}
-try{localStorage.setItem(IMG_KEY,JSON.stringify(imgOv));localStorage.setItem(PRICE_KEY,JSON.stringify(priceOv));}catch(e){toast("Memoire pleine - retire des photos");}
-render();renderAdmin();closeForm();toast("Enregistre - clique TELECHARGER");
-}
-function asciiSafe(s){var out="",cp;for(var i=0;i<s.length;i++){cp=s.codePointAt(i);if(cp>127){out+="&#"+cp+";";if(cp>0xFFFF)i++;}else out+=s.charAt(i);}return out;}
-function exportHTML(){
-var merged={};for(var k in PHOTOS)merged[k]=PHOTOS[k];for(var k2 in imgOv)merged[k2]=imgOv[k2];
-var json=JSON.stringify(merged,null,1);
-var out=("<!DOCTYPE html>"+document.documentElement.outerHTML).replace(/var PHOTOS=\{[\s\S]*?\};/,"var PHOTOS="+json+";");
-out=asciiSafe(out);
-var blob=new Blob([out],{type:"text/html;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="index.html";a.click();
-toast("Fichier telecharge - Upload sur GitHub");
-}
-var tT;function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(function(){t.classList.remove("on");},5000);}
-document.getElementById("search").addEventListener("input",render);
-document.getElementById("fStatus").addEventListener("change",render);
-document.getElementById("fColor").addEventListener("change",render);
-updateLockUI();render();
+function applyF(){var q=(document.getElementById('search').value||'').toLowerCase();var st=document.getElementById('fStatus').value;var n=0;var cards=document.querySelectorAll('.card');for(var i=0;i<cards.length;i++){var c=cards[i];var ok=true;if(st&&c.getAttribute('data-s')!==st)ok=false;if(q&&c.getAttribute('data-t').indexOf(q)<0)ok=false;c.style.display=ok?'':'none';if(ok)n++;}document.getElementById('count').textContent=n+' produits affichés';}
+function resetF(){document.getElementById('search').value='';document.getElementById('fStatus').value='';applyF();}
+document.getElementById('search').addEventListener('input',applyF);
+document.getElementById('fStatus').addEventListener('change',applyF);
+applyF();
 </script>
 </body>
 </html>
